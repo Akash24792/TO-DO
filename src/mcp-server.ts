@@ -8,9 +8,12 @@ import {
 } from '@modelcontextprotocol/sdk/types.js';
 import { join } from 'path';
 import { initDatabase } from './db/connection';
-import { addTask, getTasks, updateTask } from './db/tasks';
-import { parseDate } from './utils/date-parser';
-import { validateStatus, validatePriority } from './utils/validation';
+import {
+  handleGetTasks,
+  handleAddTask,
+  handleUpdateTaskStatus,
+  handleUpdateTask
+} from './mcp/tool-handlers';
 
 // Initialize database
 const dbPath = process.env.TODO_DB_PATH || join(__dirname, '../data/todo.db');
@@ -150,142 +153,34 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
 // Handle tool calls
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
   try {
+    const args = request.params.arguments as any;
+    let result: any;
+
     switch (request.params.name) {
-      case 'get_tasks': {
-        const args = request.params.arguments as any;
-        const filters: any = {};
-
-        if (args.status) {
-          validateStatus(args.status);
-          filters.status = args.status;
-        }
-
-        if (args.priority) {
-          validatePriority(args.priority);
-          filters.priority = args.priority;
-        }
-
-        if (args.overdue !== undefined) {
-          filters.overdue = args.overdue;
-        }
-
-        if (args.updated_after) {
-          filters.updated_after = args.updated_after;
-        }
-
-        if (args.sort_by) {
-          filters.sort_by = args.sort_by;
-        }
-
-        const tasks = getTasks(filters);
-        return {
-          content: [
-            {
-              type: 'text',
-              text: JSON.stringify(tasks, null, 2),
-            },
-          ],
-        };
-      }
-
-      case 'add_task': {
-        const args = request.params.arguments as any;
-
-        if (!args.title) {
-          throw new Error('Title is required');
-        }
-
-        const taskData: any = { title: args.title };
-
-        if (args.description) {
-          taskData.description = args.description;
-        }
-
-        if (args.priority) {
-          validatePriority(args.priority);
-          taskData.priority = args.priority;
-        }
-
-        if (args.due_date) {
-          taskData.due_date = parseDate(args.due_date);
-        }
-
-        const task = addTask(taskData);
-        return {
-          content: [
-            {
-              type: 'text',
-              text: JSON.stringify(task, null, 2),
-            },
-          ],
-        };
-      }
-
-      case 'update_task_status': {
-        const args = request.params.arguments as any;
-
-        if (!args.task_id) {
-          throw new Error('task_id is required');
-        }
-
-        if (!args.new_status) {
-          throw new Error('new_status is required');
-        }
-
-        validateStatus(args.new_status);
-
-        const task = updateTask(args.task_id, { status: args.new_status });
-        return {
-          content: [
-            {
-              type: 'text',
-              text: JSON.stringify(task, null, 2),
-            },
-          ],
-        };
-      }
-
-      case 'update_task': {
-        const args = request.params.arguments as any;
-
-        if (!args.task_id) {
-          throw new Error('task_id is required');
-        }
-
-        const updateData: any = {};
-
-        if (args.status) {
-          validateStatus(args.status);
-          updateData.status = args.status;
-        }
-
-        if (args.priority) {
-          validatePriority(args.priority);
-          updateData.priority = args.priority;
-        }
-
-        if (args.description !== undefined) {
-          updateData.description = args.description;
-        }
-
-        if (args.due_date) {
-          updateData.due_date = parseDate(args.due_date);
-        }
-
-        const task = updateTask(args.task_id, updateData);
-        return {
-          content: [
-            {
-              type: 'text',
-              text: JSON.stringify(task, null, 2),
-            },
-          ],
-        };
-      }
-
+      case 'get_tasks':
+        result = await handleGetTasks(args);
+        break;
+      case 'add_task':
+        result = await handleAddTask(args);
+        break;
+      case 'update_task_status':
+        result = await handleUpdateTaskStatus(args);
+        break;
+      case 'update_task':
+        result = await handleUpdateTask(args);
+        break;
       default:
         throw new Error(`Unknown tool: ${request.params.name}`);
     }
+
+    return {
+      content: [
+        {
+          type: 'text',
+          text: JSON.stringify(result, null, 2),
+        },
+      ],
+    };
   } catch (error) {
     return {
       content: [
