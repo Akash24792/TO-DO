@@ -25,8 +25,19 @@ A lightweight, Dockerized CLI task management application with Model Context Pro
    npm run build
    ```
 
-3. **Use the CLI:**
+3. **Install global command (recommended):**
    ```bash
+   sudo npm link
+   ```
+   This enables you to use `todo` from anywhere instead of `node dist/index.js`.
+
+4. **Use the CLI:**
+   ```bash
+   # With global command (after npm link)
+   todo add "My first task"
+   todo list
+
+   # Or without npm link
    node dist/index.js add "My first task"
    node dist/index.js list
    ```
@@ -51,11 +62,13 @@ A lightweight, Dockerized CLI task management application with Model Context Pro
 
 ## CLI Usage
 
+> **Note:** After running `sudo npm link`, you can use `todo` instead of `node dist/index.js` for all commands below.
+
 ### Commands
 
 #### Add a task
 ```bash
-node dist/index.js add "Task title" [options]
+todo add "Task title" [options]
 
 Options:
   --description, -d <text>    Task description
@@ -63,14 +76,14 @@ Options:
   --due <date>                Due date (ISO format or natural language)
 
 Examples:
-  node dist/index.js add "Fix deployment bug"
-  node dist/index.js add "Review PR" -d "Check auth changes" -p High --due "tomorrow"
-  node dist/index.js add "Deploy to prod" --due "next friday" -p High
+  todo add "Fix deployment bug"
+  todo add "Review PR" -d "Check auth changes" -p High --due "tomorrow"
+  todo add "Deploy to prod" --due "next friday" -p High
 ```
 
 #### List tasks
 ```bash
-node dist/index.js list [options]
+todo list [options]
 
 Options:
   --status, -s <status>       Filter by status: NEEDS_ATTENTION, IN_PROGRESS, DONE
@@ -79,41 +92,41 @@ Options:
   --sort-by <field>           Sort by: priority, due_date, created_at, updated_at
 
 Examples:
-  node dist/index.js list
-  node dist/index.js list --status IN_PROGRESS
-  node dist/index.js list --priority High --sort-by due_date
-  node dist/index.js list --overdue
+  todo list
+  todo list --status IN_PROGRESS
+  todo list --priority High --sort-by due_date
+  todo list --overdue
 ```
 
 #### Update a task
 ```bash
-node dist/index.js update <task_id> [options]
+todo update <task_id> [options]
 
 Options:
   --status, -s <status>       New status
   --priority, -p <priority>   New priority
 
 Examples:
-  node dist/index.js update 3 --status DONE
-  node dist/index.js update 5 --priority Low
-  node dist/index.js update 2 --status IN_PROGRESS --priority High
+  todo update 3 --status DONE
+  todo update 5 --priority Low
+  todo update 2 --status IN_PROGRESS --priority High
 ```
 
 #### Delete a task
 ```bash
-node dist/index.js delete <task_id>
+todo delete <task_id>
 
 Example:
-  node dist/index.js delete 5
+  todo delete 5
   # Prompts: "Are you sure you want to delete task 5? (y/n)"
 ```
 
 #### Get task details
 ```bash
-node dist/index.js get <task_id>
+todo get <task_id>
 
 Example:
-  node dist/index.js get 3
+  todo get 3
 ```
 
 ## MCP Server Integration
@@ -179,9 +192,9 @@ The app supports flexible date input formats:
 
 Examples:
 ```bash
-node dist/index.js add "Task" --due "2026-03-15"
-node dist/index.js add "Task" --due "tomorrow"
-node dist/index.js add "Task" --due "next monday"
+todo add "Task" --due "2026-03-15"
+todo add "Task" --due "tomorrow"
+todo add "Task" --due "next monday"
 ```
 
 ## Data Storage
@@ -196,6 +209,13 @@ Tasks are stored in an SQLite database at `data/todo.db`. This file persists acr
 npm test                    # Run all tests
 npm test -- --watch         # Run tests in watch mode
 npm test -- --coverage      # Run tests with coverage
+```
+
+### Uninstalling Global Command
+
+To remove the global `todo` command:
+```bash
+sudo npm unlink
 ```
 
 ### Project Structure
