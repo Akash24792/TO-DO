@@ -1,0 +1,273 @@
+import { describe, test, expect, beforeEach, afterEach } from 'vitest';
+import { existsSync, mkdirSync, rmSync } from 'fs';
+import { join } from 'path';
+import { initDatabase, closeDatabase } from '../../src/db/connection';
+import { addTask, getTaskById, getTasks, updateTask, deleteTask } from '../../src/db/tasks';
+
+describe('Database Tasks CRUD', () => {
+  const testDataDir = join(__dirname, '../../test-data');
+  let testDbPath: string;
+  let testCounter = 0;
+
+  beforeEach(() => {
+    // Create unique database path for this test
+    testCounter++;
+    testDbPath = join(testDataDir, `test-todo-${testCounter}.db`);
+
+    // Ensure clean state and initialize test database
+    closeDatabase();
+    if (!existsSync(testDataDir)) {
+      mkdirSync(testDataDir, { recursive: true });
+    }
+    // Remove old database file if it exists
+    if (existsSync(testDbPath)) {
+      rmSync(testDbPath);
+    }
+    initDatabase(testDbPath);
+  });
+
+  afterEach(() => {
+    // Close database connection
+    closeDatabase();
+  });
+
+  test('creates task with title and defaults', () => {
+    // Given: valid task title
+    const taskData = { title: 'Test task' };
+
+    // When: addTask is called with title only
+    const createdTask = addTask(taskData);
+
+    // Then: task is created with default status and priority
+    expect(createdTask).toMatchObject({
+      id: expect.any(Number),
+      title: 'Test task',
+      description: null,
+      status: 'NEEDS_ATTENTION',
+      priority: 'Medium',
+      due_date: null,
+      created_at: expect.any(String),
+      updated_at: expect.any(String)
+    });
+
+    // Verify it was persisted
+    const retrieved = getTaskById(createdTask.id);
+    expect(retrieved).toEqual(createdTask);
+  });
+
+  test('creates task with all fields provided', () => {
+    // Given: task data with all optional fields
+    const taskData = {
+      title: 'Complete task',
+      description: 'This is a detailed description',
+      status: 'IN_PROGRESS',
+      priority: 'High',
+      due_date: '2026-03-01T10:00:00'
+    };
+
+    // When: addTask is called
+    const createdTask = addTask(taskData);
+
+    // Then: task is created with provided values
+    expect(createdTask).toMatchObject({
+      id: expect.any(Number),
+      title: 'Complete task',
+      description: 'This is a detailed description',
+      status: 'IN_PROGRESS',
+      priority: 'High',
+      due_date: '2026-03-01T10:00:00',
+      created_at: expect.any(String),
+      updated_at: expect.any(String)
+    });
+  });
+
+  test('retrieves task by ID', () => {
+    // Given: task exists in database
+    const task = addTask({ title: 'Find me' });
+
+    // When: getTaskById is called
+    const retrieved = getTaskById(task.id);
+
+    // Then: correct task is returned
+    expect(retrieved).toEqual(task);
+  });
+
+  test('returns null when task ID does not exist', () => {
+    // Given: no task with ID 999
+    // When: getTaskById is called with non-existent ID
+    const result = getTaskById(999);
+
+    // Then: null is returned
+    expect(result).toBeNull();
+  });
+
+  test('retrieves all tasks', () => {
+    // Given: multiple tasks exist
+    const task1 = addTask({ title: 'Task 1' });
+    const task2 = addTask({ title: 'Task 2' });
+    const task3 = addTask({ title: 'Task 3' });
+
+    // When: getTasks is called without filters
+    const allTasks = getTasks({});
+
+    // Then: all tasks are returned (newest first by default)
+    expect(allTasks).toHaveLength(3);
+    expect(allTasks[0].id).toBe(task3.id); // Newest first
+    expect(allTasks[1].id).toBe(task2.id);
+    expect(allTasks[2].id).toBe(task1.id);
+  });
+
+  test('filters tasks by status', () => {
+    // Given: tasks with different statuses
+    addTask({ title: 'Task 1', status: 'NEEDS_ATTENTION' });
+    addTask({ title: 'Task 2', status: 'IN_PROGRESS' });
+    addTask({ title: 'Task 3', status: 'DONE' });
+    addTask({ title: 'Task 4', status: 'IN_PROGRESS' });
+
+    // When: getTasks is called with status filter
+    const inProgressTasks = getTasks({ status: 'IN_PROGRESS' });
+
+    // Then: only matching tasks are returned
+    expect(inProgressTasks).toHaveLength(2);
+    expect(inProgressTasks.every(t => t.status === 'IN_PROGRESS')).toBe(true);
+  });
+
+  test('filters tasks by priority', () => {
+    // Given: tasks with different priorities
+    addTask({ title: 'Task 1', priority: 'High' });
+    addTask({ title: 'Task 2', priority: 'Low' });
+    addTask({ title: 'Task 3', priority: 'High' });
+
+    // When: getTasks is called with priority filter
+    const highPriorityTasks = getTasks({ priority: 'High' });
+
+    // Then: only matching tasks are returned
+    expect(highPriorityTasks).toHaveLength(2);
+    expect(highPriorityTasks.every(t => t.priority === 'High')).toBe(true);
+  });
+
+  test('filters overdue tasks', () => {
+    // Given: tasks with various due dates
+    addTask({ title: 'Overdue 1', due_date: '2020-01-01T00:00:00' });
+    addTask({ title: 'Future', due_date: '2030-01-01T00:00:00' });
+    addTask({ title: 'Overdue 2', due_date: '2021-01-01T00:00:00' });
+    addTask({ title: 'No due date' });
+
+    // When: getTasks is called with overdue filter
+    const overdueTasks = getTasks({ overdue: true });
+
+    // Then: only overdue tasks are returned
+    expect(overdueTasks).toHaveLength(2);
+    expect(overdueTasks.every(t => t.due_date && new Date(t.due_date) < new Date())).toBe(true);
+  });
+
+  test('sorts tasks by priority', () => {
+    // Given: tasks with different priorities
+    const task1 = addTask({ title: 'Low priority', priority: 'Low' });
+    const task2 = addTask({ title: 'High priority', priority: 'High' });
+    const task3 = addTask({ title: 'Medium priority', priority: 'Medium' });
+
+    // When: getTasks is called with sort_by priority
+    const sortedTasks = getTasks({ sort_by: 'priority' });
+
+    // Then: tasks are sorted High > Medium > Low
+    expect(sortedTasks[0].priority).toBe('High');
+    expect(sortedTasks[1].priority).toBe('Medium');
+    expect(sortedTasks[2].priority).toBe('Low');
+  });
+
+  test('combines filters and sorting', () => {
+    // Given: tasks with various attributes
+    addTask({ title: 'Task 1', status: 'IN_PROGRESS', priority: 'Low', due_date: '2026-03-01' });
+    addTask({ title: 'Task 2', status: 'IN_PROGRESS', priority: 'High', due_date: '2026-02-01' });
+    addTask({ title: 'Task 3', status: 'DONE', priority: 'High' });
+    addTask({ title: 'Task 4', status: 'IN_PROGRESS', priority: 'Medium', due_date: '2026-01-01' });
+
+    // When: getTasks is called with status filter and due_date sort
+    const results = getTasks({ status: 'IN_PROGRESS', sort_by: 'due_date' });
+
+    // Then: only IN_PROGRESS tasks, sorted by due_date (earliest first)
+    expect(results).toHaveLength(3);
+    expect(results.every(t => t.status === 'IN_PROGRESS')).toBe(true);
+    expect(results[0].title).toBe('Task 4'); // 2026-01-01
+    expect(results[1].title).toBe('Task 2'); // 2026-02-01
+    expect(results[2].title).toBe('Task 1'); // 2026-03-01
+  });
+
+  test('updates task status', async () => {
+    // Given: task exists
+    const task = addTask({ title: 'Update me', status: 'NEEDS_ATTENTION' });
+
+    // Wait to ensure timestamp changes (SQLite datetime has 1-second precision)
+    await new Promise(resolve => setTimeout(resolve, 1100));
+
+    // When: updateTask is called to change status
+    const updatedTask = updateTask(task.id, { status: 'DONE' });
+
+    // Then: task status is updated
+    expect(updatedTask.status).toBe('DONE');
+    expect(updatedTask.updated_at).not.toBe(task.updated_at);
+
+    // Verify it was persisted
+    const retrieved = getTaskById(task.id);
+    expect(retrieved?.status).toBe('DONE');
+  });
+
+  test('updates task priority', () => {
+    // Given: task exists
+    const task = addTask({ title: 'Change priority', priority: 'Low' });
+
+    // When: updateTask is called to change priority
+    const updatedTask = updateTask(task.id, { priority: 'High' });
+
+    // Then: task priority is updated
+    expect(updatedTask.priority).toBe('High');
+  });
+
+  test('updates multiple fields at once', () => {
+    // Given: task exists
+    const task = addTask({ title: 'Multi update' });
+
+    // When: updateTask is called with multiple fields
+    const updatedTask = updateTask(task.id, {
+      status: 'IN_PROGRESS',
+      priority: 'High',
+      description: 'Updated description',
+      due_date: '2026-12-31'
+    });
+
+    // Then: all fields are updated
+    expect(updatedTask).toMatchObject({
+      status: 'IN_PROGRESS',
+      priority: 'High',
+      description: 'Updated description',
+      due_date: '2026-12-31'
+    });
+  });
+
+  test('throws error when updating non-existent task', () => {
+    // Given: no task with ID 999
+    // When: updateTask is called with non-existent ID
+    // Then: error is thrown
+    expect(() => updateTask(999, { status: 'DONE' })).toThrow('Task ID 999 not found');
+  });
+
+  test('deletes task', () => {
+    // Given: task exists
+    const task = addTask({ title: 'Delete me' });
+
+    // When: deleteTask is called
+    deleteTask(task.id);
+
+    // Then: task is removed from database
+    const retrieved = getTaskById(task.id);
+    expect(retrieved).toBeNull();
+  });
+
+  test('throws error when deleting non-existent task', () => {
+    // Given: no task with ID 999
+    // When: deleteTask is called with non-existent ID
+    // Then: error is thrown
+    expect(() => deleteTask(999)).toThrow('Task ID 999 not found');
+  });
+});

@@ -18,6 +18,12 @@ CREATE TABLE IF NOT EXISTS tasks (
 let dbInstance: Database.Database | null = null;
 
 export function initDatabase(dbPath: string): Database.Database {
+  // Close existing connection if any
+  if (dbInstance) {
+    dbInstance.close();
+    dbInstance = null;
+  }
+
   // Ensure data directory exists
   const dataDir = dirname(dbPath);
   if (!existsSync(dataDir)) {
@@ -41,4 +47,11 @@ export function getDatabase(): Database.Database {
     throw new Error('Database not initialized. Call initDatabase() first.');
   }
   return dbInstance;
+}
+
+export function closeDatabase(): void {
+  if (dbInstance) {
+    dbInstance.close();
+    dbInstance = null;
+  }
 }

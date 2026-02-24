@@ -1,25 +1,27 @@
 import { describe, test, expect, beforeEach, afterEach } from 'vitest';
 import { existsSync, mkdirSync, rmSync } from 'fs';
 import { join } from 'path';
-import { initDatabase, getDatabase } from '../../src/db/connection';
+import { initDatabase, getDatabase, closeDatabase } from '../../src/db/connection';
 
 describe('Database Connection', () => {
   const testDataDir = join(__dirname, '../../test-data');
   const testDbPath = join(testDataDir, 'test-todo.db');
 
   beforeEach(() => {
-    // Clean up test database before each test
-    if (existsSync(testDataDir)) {
-      rmSync(testDataDir, { recursive: true, force: true });
+    // Ensure clean state before each test
+    closeDatabase();
+    if (!existsSync(testDataDir)) {
+      mkdirSync(testDataDir, { recursive: true });
     }
-    mkdirSync(testDataDir, { recursive: true });
+    // Remove old database file if it exists
+    if (existsSync(testDbPath)) {
+      rmSync(testDbPath);
+    }
   });
 
   afterEach(() => {
-    // Clean up test database after each test
-    if (existsSync(testDataDir)) {
-      rmSync(testDataDir, { recursive: true, force: true });
-    }
+    // Close database connection
+    closeDatabase();
   });
 
   test('creates database file and initializes schema on first run', () => {
