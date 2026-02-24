@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Dockerized MCP To-Do application with CLI interface",
   "main": "dist/index.js",
+  "bin": {
+    "todo": "./dist/index.js"
+  },
   "type": "commonjs",
   "scripts": {
     "test": "vitest",
