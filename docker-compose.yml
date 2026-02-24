@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  mcp-todo-cli:
+    build: .
+    container_name: mcp-todo-cli
+    volumes:
+      - ./data:/app/data
+    environment:
+      - TODO_DB_PATH=/app/data/todo.db
+    stdin_open: true
+    tty: true
+    command: node dist/index.js
+
+  mcp-todo-server:
+    build: .
+    container_name: mcp-todo-server
+    volumes:
+      - ./data:/app/data
+    environment:
+      - TODO_DB_PATH=/app/data/todo.db
+    stdin_open: true
+    command: node dist/mcp-server.js
