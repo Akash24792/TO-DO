@@ -19,8 +19,8 @@ initDatabase(dbPath);
 
 async function main() {
   const args = minimist(process.argv.slice(2), {
-    string: ['description', 'priority', 'due', 'status', 'sort-by'],
-    boolean: ['overdue', 'help'],
+    string: ['description', 'priority', 'due', 'status', 'sort-by', 'search', 'notes'],
+    boolean: ['overdue', 'help', 'include-archived'],
     alias: {
       d: 'description',
       p: 'priority',
@@ -114,15 +114,22 @@ Options:
   --priority, -p <priority>   Priority: High, Medium, Low
   --due <date>                Due date (ISO format or "tomorrow", "next week", etc.)
   --status, -s <status>       Status: NEEDS_ATTENTION, IN_PROGRESS, DONE
+  --notes <text>              Task notes (add/update)
   --overdue                   Filter overdue tasks (list only)
+  --search <keyword>          Search tasks by title (list only)
+  --include-archived          Include archived tasks (list only)
   --sort-by <field>           Sort by: priority, due_date, created_at, updated_at
 
 Examples:
   todo add "Fix deployment bug"
   todo add "Review PR" --description "Check auth changes" --priority High --due "next friday"
+  todo add "Deploy feature" --notes "Remember to update configs"
   todo list
   todo list --status IN_PROGRESS --sort-by due_date
+  todo list --search "deploy"
+  todo list --include-archived
   todo update 3 --status DONE
+  todo update 3 --notes "Updated notes"
   todo delete 5
   todo get 3
 `);

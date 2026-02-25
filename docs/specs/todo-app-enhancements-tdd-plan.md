@@ -1004,25 +1004,35 @@ All 4 MCP behaviors implemented together (search, include_archived, notes)
 
 ## Phase 8: CLI Argument Parsing
 
+### Behaviors 36-38: CLI argument parsing (implemented together)
+
+All 3 CLI argument parsing behaviors completed in one step:
+
+- [x] --search (string) added to minimist config
+- [x] --include-archived (boolean) added to minimist config
+- [x] --notes (string) added to minimist config
+- [x] Help text updated with new options and examples
+- [x] Manual testing confirmed all work correctly
+
 ### Behavior 36: CLI index.ts recognizes --search flag
 
 **Given** CLI invoked with --search
 **When** minimist parses arguments
 **Then** search value is available in options
 
-- [ ] **RED**: Manual verification (or integration test if desired)
+- [x] **RED**: Manual verification (or integration test if desired)
   - Location: `src/index.ts`
   - Verify --search not currently in minimist string array
 
-- [ ] **GREEN**: Update minimist config
+- [x] **GREEN**: Update minimist config
   - Location: `src/index.ts`
   - Add 'search' to string array in minimist options
 
-- [ ] **RUN**: Manual test: `todo list --search test`
+- [x] **RUN**: Manual test: `todo list --search test`
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "feat: add --search CLI argument parsing"
+- [x] **COMMIT**: "feat: add --search CLI argument parsing"
 
 ---
 
@@ -1032,19 +1042,19 @@ All 4 MCP behaviors implemented together (search, include_archived, notes)
 **When** minimist parses arguments
 **Then** include-archived boolean is available in options
 
-- [ ] **RED**: Manual verification
+- [x] **RED**: Manual verification
   - Location: `src/index.ts`
   - Verify --include-archived not currently in minimist boolean array
 
-- [ ] **GREEN**: Update minimist config
+- [x] **GREEN**: Update minimist config
   - Location: `src/index.ts`
   - Add 'include-archived' to boolean array in minimist options
 
-- [ ] **RUN**: Manual test: `todo list --include-archived`
+- [x] **RUN**: Manual test: `todo list --include-archived`
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "feat: add --include-archived CLI argument parsing"
+- [x] **COMMIT**: "feat: add --include-archived CLI argument parsing"
 
 ---
 
@@ -1054,19 +1064,19 @@ All 4 MCP behaviors implemented together (search, include_archived, notes)
 **When** minimist parses arguments
 **Then** notes value is available in options
 
-- [ ] **RED**: Manual verification
+- [x] **RED**: Manual verification
   - Location: `src/index.ts`
   - Verify --notes not in minimist string array
 
-- [ ] **GREEN**: Update minimist config
+- [x] **GREEN**: Update minimist config
   - Location: `src/index.ts`
   - Add 'notes' to string array in minimist options
 
-- [ ] **RUN**: Manual test: `todo add "Task" --notes "test notes"`
+- [x] **RUN**: Manual test: `todo add "Task" --notes "test notes"`
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "feat: add --notes CLI argument parsing"
+- [x] **COMMIT**: "feat: add --notes CLI argument parsing"
 
 ---
 
