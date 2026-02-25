@@ -282,4 +282,15 @@ describe('Database Tasks CRUD', () => {
     expect(createdTask.archived).toBe(false);
     expect(createdTask.notes).toBeNull();
   });
+
+  test('creates task with notes field', () => {
+    // Given: notes value provided
+    const taskData = { title: 'Test task', notes: 'Initial notes' };
+
+    // When: addTask is called with notes
+    const createdTask = addTask(taskData);
+
+    // Then: task is created with notes stored
+    expect(createdTask.notes).toBe('Initial notes');
+  });
 });

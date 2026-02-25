@@ -119,24 +119,24 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** addTask() is called with notes
 **Then** task is created with notes stored
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/db/tasks.test.ts`
   - Test name: `test('creates task with notes field')`
   - Input: `{ title: 'Test', notes: 'Initial notes' }`
   - Expected: created task has notes='Initial notes'
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Update addTask()
+- [x] **GREEN**: Update addTask()
   - Location: `src/db/tasks.ts`
   - Add `notes?: string` to AddTaskData interface
   - Add notes to INSERT statement and parameters
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "feat: support notes field in addTask()"
+- [x] **COMMIT**: "feat: support notes field in addTask()"
 
 ---
 

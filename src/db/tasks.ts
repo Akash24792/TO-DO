@@ -19,6 +19,7 @@ export interface AddTaskData {
   status?: 'NEEDS_ATTENTION' | 'IN_PROGRESS' | 'DONE';
   priority?: 'High' | 'Medium' | 'Low';
   due_date?: string;
+  notes?: string;
 }
 
 export interface UpdateTaskData {
@@ -40,8 +41,8 @@ export function addTask(data: AddTaskData): Task {
   const db = getDatabase();
 
   const stmt = db.prepare(`
-    INSERT INTO tasks (title, description, status, priority, due_date)
-    VALUES (?, ?, ?, ?, ?)
+    INSERT INTO tasks (title, description, status, priority, due_date, notes)
+    VALUES (?, ?, ?, ?, ?, ?)
   `);
 
   const result = stmt.run(
@@ -49,7 +50,8 @@ export function addTask(data: AddTaskData): Task {
     data.description || null,
     data.status || 'NEEDS_ATTENTION',
     data.priority || 'Medium',
-    data.due_date || null
+    data.due_date || null,
+    data.notes || null
   );
 
   const taskId = result.lastInsertRowid as number;
