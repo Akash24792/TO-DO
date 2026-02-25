@@ -12,7 +12,8 @@ CREATE TABLE IF NOT EXISTS tasks (
   due_date TEXT,
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
   updated_at TEXT NOT NULL DEFAULT (datetime('now')),
-  archived INTEGER DEFAULT 0
+  archived INTEGER DEFAULT 0,
+  notes TEXT
 );
 `;
 

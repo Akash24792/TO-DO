@@ -102,4 +102,23 @@ describe('Database Connection', () => {
     expect(archivedColumn?.type).toBe('INTEGER');
     expect(archivedColumn?.dflt_value).toBe('0');
   });
+
+  test('creates tasks table with notes column', () => {
+    // Given: fresh database
+    // When: initDatabase() is called
+    const db = initDatabase(testDbPath);
+
+    // Then: tasks table has notes column (TEXT, nullable)
+    const tableInfo = db.prepare("PRAGMA table_info(tasks)").all() as Array<{
+      name: string;
+      type: string;
+      notnull: number;
+      dflt_value: string | null;
+    }>;
+
+    const notesColumn = tableInfo.find(col => col.name === 'notes');
+    expect(notesColumn).toBeDefined();
+    expect(notesColumn?.type).toBe('TEXT');
+    expect(notesColumn?.notnull).toBe(0); // nullable
+  });
 });

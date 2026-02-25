@@ -68,22 +68,22 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** initDatabase() is called
 **Then** tasks table has notes column (TEXT, nullable)
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/db/connection.test.ts`
   - Test name: `test('creates tasks table with notes column')`
   - Query schema after init, assert column exists as TEXT nullable
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Implement migration
+- [x] **GREEN**: Implement migration
   - Location: `src/db/connection.ts`
   - Add `notes TEXT` to SCHEMA_SQL
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "feat: add notes column to tasks schema"
+- [x] **COMMIT**: "feat: add notes column to tasks schema"
 
 ---
 
