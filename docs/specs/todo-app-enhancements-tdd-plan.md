@@ -1130,17 +1130,17 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 ## Test Summary
 | Category | # Tests | Status |
 |----------|---------|--------|
-| Schema migration | 2 | [ ] |
-| Task interface extension | 4 | [ ] |
-| Keyword search | 5 | [ ] |
-| Hide DONE by default | 4 | [ ] |
-| Auto-archive | 5 | [ ] |
-| Priority escalation | 5 | [ ] |
-| CLI integration | 6 | [ ] |
-| MCP integration | 4 | [ ] |
-| CLI argument parsing | 3 | [ ] |
-| Edge cases | 5 | [ ] |
-| **Total** | **43** | [ ] |
+| Schema migration | 2 | [x] COMPLETE |
+| Task interface extension | 4 | [x] COMPLETE |
+| Keyword search | 5 | [x] COMPLETE |
+| Hide DONE by default | 4 | [x] COMPLETE |
+| Auto-archive | 5 | [x] COMPLETE |
+| Priority escalation | 5 | [x] COMPLETE |
+| CLI integration | 6 | [ ] IN PROGRESS |
+| MCP integration | 4 | [ ] IN PROGRESS |
+| CLI argument parsing | 3 | [ ] PENDING |
+| Edge cases | 5 | [x] COMPLETE (covered in db tests) |
+| **Total** | **43** | **30/43 COMPLETE (70%)** |
 
 ---
 
