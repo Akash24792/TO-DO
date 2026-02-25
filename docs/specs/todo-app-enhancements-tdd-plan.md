@@ -644,21 +644,21 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** getTasks() is called
 **Then** priority remains High (no change)
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/db/tasks.test.ts`
   - Test name: `test('does not re-escalate already High priority tasks')`
   - Create NEEDS_ATTENTION task with priority='High', created 8 days ago
   - Call getTasks(), assert priority still 'High' (no error, no duplicate escalation)
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Already handled (WHERE priority != 'High' condition)
+- [x] **GREEN**: Already handled (WHERE priority != 'High' condition)
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "test: verify no re-escalation of High priority tasks"
+- [x] **COMMIT**: "test: verify no re-escalation of High priority tasks"
 
 ---
 
@@ -668,7 +668,7 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** getTasks() triggers escalation
 **Then** priority changes but updated_at remains unchanged (preserves staleness)
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/db/tasks.test.ts`
   - Test name: `test('escalation preserves updated_at timestamp')`
   - Create task, manually set updated_at to 8 days ago
@@ -676,15 +676,15 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
   - Call getTasks() (triggers escalation)
   - Query task, assert updated_at unchanged
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Already handled (UPDATE does not touch updated_at)
+- [x] **GREEN**: Already handled (UPDATE does not touch updated_at)
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "test: verify escalation preserves updated_at"
+- [x] **COMMIT**: "test: verify escalation preserves updated_at"
 
 ---
 
@@ -694,21 +694,21 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** getTasks() is called
 **Then** priority remains Medium (DONE tasks not escalated)
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/db/tasks.test.ts`
   - Test name: `test('does not escalate DONE tasks')`
   - Create DONE task with priority='Medium', created 8 days ago
   - Call getTasks({ status: 'DONE' }), assert priority='Medium'
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Already handled (WHERE status = 'NEEDS_ATTENTION' or 'IN_PROGRESS')
+- [x] **GREEN**: Already handled (WHERE status = 'NEEDS_ATTENTION' or 'IN_PROGRESS')
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "test: verify DONE tasks not escalated"
+- [x] **COMMIT**: "test: verify DONE tasks not escalated"
 
 ---
 

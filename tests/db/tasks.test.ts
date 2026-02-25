@@ -555,4 +555,51 @@ describe('Database Tasks CRUD', () => {
     const escalatedTask = results.find(t => t.id === task.id);
     expect(escalatedTask?.priority).toBe('High');
   });
+
+  test('does not re-escalate already High priority tasks', () => {
+    // Given: NEEDS_ATTENTION task with priority='High' created 8 days ago
+    const task = addTask({ title: 'Already high', status: 'NEEDS_ATTENTION', priority: 'High' });
+    const db = getDatabase();
+    db.prepare(`UPDATE tasks SET created_at = datetime('now', '-8 days') WHERE id = ?`).run(task.id);
+
+    // When: getTasks is called
+    const results = getTasks({ status: 'NEEDS_ATTENTION' });
+
+    // Then: priority remains High (no error, no duplicate escalation)
+    const unchangedTask = results.find(t => t.id === task.id);
+    expect(unchangedTask?.priority).toBe('High');
+  });
+
+  test('escalation preserves updated_at timestamp', async () => {
+    // Given: IN_PROGRESS task updated 8 days ago
+    const task = addTask({ title: 'Preserve timestamp', status: 'IN_PROGRESS', priority: 'Low' });
+    const db = getDatabase();
+    db.prepare(`UPDATE tasks SET updated_at = datetime('now', '-8 days') WHERE id = ?`).run(task.id);
+
+    // Record original updated_at timestamp
+    const originalTask = getTaskById(task.id);
+    const originalUpdatedAt = originalTask?.updated_at;
+
+    // When: getTasks is called (triggers escalation)
+    getTasks({ status: 'IN_PROGRESS' });
+
+    // Then: updated_at remains unchanged
+    const escalatedTask = getTaskById(task.id);
+    expect(escalatedTask?.updated_at).toBe(originalUpdatedAt);
+    expect(escalatedTask?.priority).toBe('High');
+  });
+
+  test('does not escalate DONE tasks', () => {
+    // Given: DONE task created 8 days ago with Medium priority
+    const task = addTask({ title: 'Done task', status: 'DONE', priority: 'Medium' });
+    const db = getDatabase();
+    db.prepare(`UPDATE tasks SET created_at = datetime('now', '-8 days') WHERE id = ?`).run(task.id);
+
+    // When: getTasks is called
+    const results = getTasks({ status: 'DONE' });
+
+    // Then: priority remains Medium (DONE tasks not escalated)
+    const unchangedTask = results.find(t => t.id === task.id);
+    expect(unchangedTask?.priority).toBe('Medium');
+  });
 });
