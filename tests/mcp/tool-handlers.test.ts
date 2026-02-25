@@ -58,8 +58,8 @@ describe('MCP Tool Handlers', () => {
       // When: handleGetTasks is called
       const tasks = await handleGetTasks(args);
 
-      // Then: all tasks are returned
-      expect(tasks).toHaveLength(4);
+      // Then: all non-DONE tasks are returned (DONE hidden by default)
+      expect(tasks).toHaveLength(3);
       expect(Array.isArray(tasks)).toBe(true);
     });
 

@@ -144,8 +144,8 @@ describe('CLI Command Handlers', () => {
       // When: handleList is called
       const tasks = handleList(options);
 
-      // Then: all tasks are returned
-      expect(tasks).toHaveLength(4);
+      // Then: all non-DONE tasks are returned (DONE hidden by default)
+      expect(tasks).toHaveLength(3);
     });
 
     test('filters by status', () => {
@@ -203,8 +203,8 @@ describe('CLI Command Handlers', () => {
       // When: handleList is called
       const tasks = handleList(options);
 
-      // Then: tasks are sorted by priority
-      expect(tasks).toHaveLength(4);
+      // Then: tasks are sorted by priority (DONE task excluded)
+      expect(tasks).toHaveLength(3);
       // High should come first
       expect(tasks[0].priority).toBe('High');
     });
