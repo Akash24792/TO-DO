@@ -37,6 +37,7 @@ export interface GetTasksFilters {
   updated_after?: string;
   sort_by?: 'priority' | 'due_date' | 'created_at' | 'updated_at';
   search?: string;
+  include_archived?: boolean;
 }
 
 export function addTask(data: AddTaskData): Task {
@@ -123,6 +124,10 @@ export function getTasks(filters: GetTasksFilters): Task[] {
   if (filters.search && filters.search.trim()) {
     query += ' AND LOWER(title) LIKE ?';
     params.push('%' + filters.search.toLowerCase() + '%');
+  }
+
+  if (!filters.include_archived) {
+    query += ' AND archived = 0';
   }
 
   // Apply sorting

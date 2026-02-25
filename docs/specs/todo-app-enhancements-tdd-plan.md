@@ -467,21 +467,21 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** getTasks() is called multiple times
 **Then** task remains archived (no duplicate archival)
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/db/tasks.test.ts`
   - Test name: `test('auto-archive is idempotent')`
   - Create DONE task 16 days old, call getTasks() twice
   - Verify archived remains true, no errors
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Already handled (WHERE archived = 0 prevents re-archiving)
+- [x] **GREEN**: Already handled (WHERE archived = 0 prevents re-archiving)
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "test: verify archive idempotency"
+- [x] **COMMIT**: "test: verify archive idempotency"
 
 ---
 
@@ -491,24 +491,24 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** getTasks() is called without include_archived
 **Then** archived task is NOT returned
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/db/tasks.test.ts`
   - Test name: `test('excludes archived tasks from results by default')`
   - Create task, manually set archived=1
   - Call getTasks({}), assert task not in results
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Add archived filter to getTasks()
+- [x] **GREEN**: Add archived filter to getTasks()
   - Location: `src/db/tasks.ts`
   - Add `include_archived?: boolean` to GetTasksFilters
   - After WHERE clause, add: `if (!filters.include_archived) { query += ' AND archived = 0'; }`
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "feat: exclude archived tasks by default"
+- [x] **COMMIT**: "feat: exclude archived tasks by default"
 
 ---
 
@@ -518,22 +518,22 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** getTasks() is called with include_archived=true
 **Then** archived tasks are included in results
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/db/tasks.test.ts`
   - Test name: `test('includes archived tasks when include_archived=true')`
   - Create 2 tasks (1 archived, 1 not)
   - Input: `{ include_archived: true }`
   - Expected: returns both tasks
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Already handled (no archived filter when include_archived=true)
+- [x] **GREEN**: Already handled (no archived filter when include_archived=true)
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "test: verify include_archived shows archived tasks"
+- [x] **COMMIT**: "test: verify include_archived shows archived tasks"
 
 ---
 
@@ -543,22 +543,22 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** getTasks() is called with status='DONE' but no include_archived
 **Then** archived task is NOT returned
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/db/tasks.test.ts`
   - Test name: `test('hides archived tasks even with status=DONE filter')`
   - Create DONE task, set archived=1
   - Input: `{ status: 'DONE' }`
   - Expected: empty results
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Already handled (archived filter is independent)
+- [x] **GREEN**: Already handled (archived filter is independent)
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "test: verify archived hidden regardless of status filter"
+- [x] **COMMIT**: "test: verify archived hidden regardless of status filter"
 
 ---
 

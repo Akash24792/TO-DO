@@ -470,4 +470,61 @@ describe('Database Tasks CRUD', () => {
     const updatedTask = getTaskById(task.id);
     expect(updatedTask?.archived).toBe(true);
   });
+
+  test('auto-archive is idempotent', () => {
+    // Given: DONE task 16 days old
+    const task = addTask({ title: 'Old task', status: 'DONE' });
+    const db = getDatabase();
+    db.prepare(`UPDATE tasks SET updated_at = datetime('now', '-16 days') WHERE id = ?`).run(task.id);
+
+    // When: getTasks is called twice
+    getTasks({ include_archived: true, status: 'DONE' });
+    getTasks({ include_archived: true, status: 'DONE' });
+
+    // Then: archived remains true, no errors
+    const updatedTask = getTaskById(task.id);
+    expect(updatedTask?.archived).toBe(true);
+  });
+
+  test('excludes archived tasks from results by default', () => {
+    // Given: archived task
+    const task = addTask({ title: 'Archived task' });
+    const db = getDatabase();
+    db.prepare(`UPDATE tasks SET archived = 1 WHERE id = ?`).run(task.id);
+
+    // When: getTasks is called without include_archived
+    const results = getTasks({});
+
+    // Then: archived task is NOT returned
+    expect(results.some(t => t.id === task.id)).toBe(false);
+  });
+
+  test('includes archived tasks when include_archived=true', () => {
+    // Given: 2 tasks (1 archived, 1 not)
+    const task1 = addTask({ title: 'Normal task' });
+    const task2 = addTask({ title: 'Archived task' });
+    const db = getDatabase();
+    db.prepare(`UPDATE tasks SET archived = 1 WHERE id = ?`).run(task2.id);
+
+    // When: getTasks is called with include_archived=true
+    const results = getTasks({ include_archived: true });
+
+    // Then: both tasks are returned
+    expect(results).toHaveLength(2);
+    expect(results.some(t => t.id === task1.id)).toBe(true);
+    expect(results.some(t => t.id === task2.id)).toBe(true);
+  });
+
+  test('hides archived tasks even with status=DONE filter', () => {
+    // Given: archived DONE task
+    const task = addTask({ title: 'Archived DONE task', status: 'DONE' });
+    const db = getDatabase();
+    db.prepare(`UPDATE tasks SET archived = 1 WHERE id = ?`).run(task.id);
+
+    // When: getTasks is called with status='DONE' but no include_archived
+    const results = getTasks({ status: 'DONE' });
+
+    // Then: archived task is NOT returned
+    expect(results.some(t => t.id === task.id)).toBe(false);
+  });
 });
