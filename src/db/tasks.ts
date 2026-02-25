@@ -85,6 +85,15 @@ export function getTaskById(id: number): Task | null {
 export function getTasks(filters: GetTasksFilters): Task[] {
   const db = getDatabase();
 
+  // Auto-archive DONE tasks older than 15 days
+  db.prepare(`
+    UPDATE tasks
+    SET archived = 1
+    WHERE status = 'DONE'
+      AND archived = 0
+      AND datetime(updated_at) < datetime('now', '-15 days')
+  `).run();
+
   let query = 'SELECT * FROM tasks WHERE 1=1';
   const params: any[] = [];
 

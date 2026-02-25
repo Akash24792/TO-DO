@@ -1,7 +1,7 @@
 import { describe, test, expect, beforeEach, afterEach } from 'vitest';
 import { existsSync, mkdirSync, rmSync } from 'fs';
 import { join } from 'path';
-import { initDatabase, closeDatabase } from '../../src/db/connection';
+import { initDatabase, closeDatabase, getDatabase } from '../../src/db/connection';
 import { addTask, getTaskById, getTasks, updateTask, deleteTask } from '../../src/db/tasks';
 
 describe('Database Tasks CRUD', () => {
@@ -453,5 +453,21 @@ describe('Database Tasks CRUD', () => {
     // Then: only IN_PROGRESS task is returned (DONE excluded)
     expect(results).toHaveLength(1);
     expect(results[0].title).toBe('Deploy hotfix');
+  });
+
+  test('auto-archives DONE tasks older than 15 days', () => {
+    // Given: DONE task with updated_at 16 days ago
+    const task = addTask({ title: 'Old task', status: 'DONE' });
+    const db = getDatabase();
+
+    // Manually set updated_at to 16 days ago
+    db.prepare(`UPDATE tasks SET updated_at = datetime('now', '-16 days') WHERE id = ?`).run(task.id);
+
+    // When: getTasks is called (should trigger archival)
+    getTasks({ include_archived: true, status: 'DONE' });
+
+    // Then: task is automatically marked as archived
+    const updatedTask = getTaskById(task.id);
+    expect(updatedTask?.archived).toBe(true);
   });
 });

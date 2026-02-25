@@ -430,16 +430,16 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** getTasks() is called
 **Then** task is automatically marked as archived before returning results
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/db/tasks.test.ts`
   - Test name: `test('auto-archives DONE tasks older than 15 days')`
   - Create DONE task, manually set updated_at to 16 days ago
   - Call getTasks() (should trigger archival)
   - Query task directly, assert archived=true
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Implement auto-archive logic
+- [x] **GREEN**: Implement auto-archive logic
   - Location: `src/db/tasks.ts`
   - At start of getTasks(), before building SELECT query:
     ```typescript
@@ -453,11 +453,11 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
     `).run();
     ```
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: Extract to separate function if cleaner (optional)
+- [x] **REFACTOR**: Extract to separate function if cleaner (optional)
 
-- [ ] **COMMIT**: "feat: auto-archive DONE tasks older than 15 days"
+- [x] **COMMIT**: "feat: auto-archive DONE tasks older than 15 days"
 
 ---
 
