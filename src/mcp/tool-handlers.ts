@@ -27,6 +27,14 @@ export async function handleGetTasks(args: any) {
     filters.sort_by = args.sort_by;
   }
 
+  if (args.search) {
+    filters.search = args.search;
+  }
+
+  if (args.include_archived !== undefined) {
+    filters.include_archived = args.include_archived;
+  }
+
   return getTasks(filters);
 }
 
@@ -48,6 +56,10 @@ export async function handleAddTask(args: any) {
 
   if (args.due_date) {
     taskData.due_date = parseDate(args.due_date);
+  }
+
+  if (args.notes) {
+    taskData.notes = args.notes;
   }
 
   return addTask(taskData);
@@ -90,6 +102,10 @@ export async function handleUpdateTask(args: any) {
 
   if (args.due_date) {
     updateData.due_date = parseDate(args.due_date);
+  }
+
+  if (args.notes !== undefined) {
+    updateData.notes = args.notes;
   }
 
   return updateTask(args.task_id, updateData);

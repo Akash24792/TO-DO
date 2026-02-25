@@ -887,6 +887,15 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 
 ## Phase 7: MCP Handler Integration
 
+### Behavior 32-35: MCP handlers support new parameters
+
+All 4 MCP behaviors implemented together (search, include_archived, notes)
+
+- [x] handleGetTasks supports search parameter
+- [x] handleGetTasks supports include_archived parameter
+- [x] handleAddTask supports notes parameter
+- [x] handleUpdateTask supports notes parameter
+
 ### Behavior 32: MCP handleGetTasks supports search parameter
 
 **Given** tasks exist

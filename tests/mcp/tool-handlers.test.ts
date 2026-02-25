@@ -1,7 +1,7 @@
 import { describe, test, expect, beforeEach, afterEach } from 'vitest';
 import { existsSync, mkdirSync, rmSync } from 'fs';
 import { join } from 'path';
-import { initDatabase, closeDatabase } from '../../src/db/connection';
+import { initDatabase, closeDatabase, getDatabase } from '../../src/db/connection';
 import { addTask } from '../../src/db/tasks';
 import {
   handleGetTasks,
@@ -87,6 +87,36 @@ describe('MCP Tool Handlers', () => {
       expect(tasks.every((t: any) => t.priority === 'High')).toBe(true);
     });
 
+    test('filters by search parameter', async () => {
+      // Given: search parameter
+      addTask({ title: 'Deploy feature' });
+      addTask({ title: 'Update docs' });
+
+      const args = { search: 'deploy' };
+
+      // When: handleGetTasks is called
+      const tasks = await handleGetTasks(args);
+
+      // Then: only matching tasks returned
+      expect(tasks).toHaveLength(1);
+      expect(tasks[0].title).toBe('Deploy feature');
+    });
+
+    test('includes archived tasks when requested', async () => {
+      // Given: archived task
+      const task = addTask({ title: 'Archived task' });
+      const db = getDatabase();
+      db.prepare(`UPDATE tasks SET archived = 1 WHERE id = ?`).run(task.id);
+
+      const args = { include_archived: true };
+
+      // When: handleGetTasks is called
+      const tasks = await handleGetTasks(args);
+
+      // Then: archived task is returned
+      expect(tasks.some(t => t.id === task.id)).toBe(true);
+    });
+
     test('filters by overdue', async () => {
       // Given: overdue filter
       const args = { overdue: true };
@@ -121,6 +151,17 @@ describe('MCP Tool Handlers', () => {
   });
 
   describe('handleAddTask', () => {
+    test('creates task with notes', async () => {
+      // Given: notes parameter
+      const args = { title: 'New task', notes: 'Initial notes' };
+
+      // When: handleAddTask is called
+      const task = await handleAddTask(args);
+
+      // Then: task is created with notes
+      expect(task.notes).toBe('Initial notes');
+    });
+
     test('creates task with title only', async () => {
       // Given: title only
       const args = { title: 'New task' };
@@ -277,6 +318,20 @@ describe('MCP Tool Handlers', () => {
 
       // Then: task status is updated
       expect(task.status).toBe('IN_PROGRESS');
+    });
+
+    test('updates task notes', async () => {
+      // Given: notes parameter
+      const args = {
+        task_id: taskId,
+        notes: 'Updated notes'
+      };
+
+      // When: handleUpdateTask is called
+      const task = await handleUpdateTask(args);
+
+      // Then: task notes are updated
+      expect(task.notes).toBe('Updated notes');
     });
 
     test('updates task priority', async () => {
