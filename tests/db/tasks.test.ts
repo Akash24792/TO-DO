@@ -541,4 +541,18 @@ describe('Database Tasks CRUD', () => {
     const escalatedTask = results.find(t => t.id === task.id);
     expect(escalatedTask?.priority).toBe('High');
   });
+
+  test('escalates stale IN_PROGRESS tasks to High priority', () => {
+    // Given: IN_PROGRESS task with updated_at 8 days ago and Low priority
+    const task = addTask({ title: 'Stale in progress', status: 'IN_PROGRESS', priority: 'Low' });
+    const db = getDatabase();
+    db.prepare(`UPDATE tasks SET updated_at = datetime('now', '-8 days') WHERE id = ?`).run(task.id);
+
+    // When: getTasks is called
+    const results = getTasks({ status: 'IN_PROGRESS' });
+
+    // Then: priority is escalated to High
+    const escalatedTask = results.find(t => t.id === task.id);
+    expect(escalatedTask?.priority).toBe('High');
+  });
 });

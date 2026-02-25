@@ -607,16 +607,16 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** getTasks() is called
 **Then** task priority is escalated to High
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/db/tasks.test.ts`
   - Test name: `test('escalates stale IN_PROGRESS tasks to High priority')`
   - Create IN_PROGRESS task with priority='Low'
   - Manually set updated_at to 8 days ago
   - Call getTasks(), assert priority='High'
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Add IN_PROGRESS escalation
+- [x] **GREEN**: Add IN_PROGRESS escalation
   - Location: `src/db/tasks.ts`
   - After NEEDS_ATTENTION escalation:
     ```typescript
@@ -630,11 +630,11 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
     `).run();
     ```
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: Consider combining into single UPDATE with OR condition if cleaner
+- [x] **REFACTOR**: Consider combining into single UPDATE with OR condition if cleaner
 
-- [ ] **COMMIT**: "feat: escalate stale IN_PROGRESS tasks"
+- [x] **COMMIT**: "feat: escalate stale IN_PROGRESS tasks"
 
 ---
 

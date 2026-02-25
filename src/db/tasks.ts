@@ -104,6 +104,15 @@ export function getTasks(filters: GetTasksFilters): Task[] {
       AND datetime(created_at) < datetime('now', '-7 days')
   `).run();
 
+  // Escalate stale IN_PROGRESS tasks (updated >7 days ago)
+  db.prepare(`
+    UPDATE tasks
+    SET priority = 'High'
+    WHERE status = 'IN_PROGRESS'
+      AND priority != 'High'
+      AND datetime(updated_at) < datetime('now', '-7 days')
+  `).run();
+
   let query = 'SELECT * FROM tasks WHERE 1=1';
   const params: any[] = [];
 
