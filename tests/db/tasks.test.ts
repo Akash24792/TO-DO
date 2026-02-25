@@ -331,4 +331,63 @@ describe('Database Tasks CRUD', () => {
     expect(results.some(t => t.title === 'Fix deployment bug')).toBe(true);
     expect(results.some(t => t.title === 'Deploy to production')).toBe(true);
   });
+
+  test('keyword search matches partial strings', () => {
+    // Given: task with title 'Fix deployment bug'
+    addTask({ title: 'Fix deployment bug' });
+    addTask({ title: 'Update README' });
+
+    // When: getTasks is called with search='Bug'
+    const results = getTasks({ search: 'Bug' });
+
+    // Then: task is returned (partial match, case-insensitive)
+    expect(results).toHaveLength(1);
+    expect(results[0].title).toBe('Fix deployment bug');
+  });
+
+  test('empty or whitespace search returns all tasks', () => {
+    // Given: tasks exist
+    addTask({ title: 'Task 1' });
+    addTask({ title: 'Task 2' });
+    addTask({ title: 'Task 3' });
+
+    // When: getTasks is called with search=''
+    const resultsEmpty = getTasks({ search: '' });
+
+    // Then: all tasks are returned
+    expect(resultsEmpty).toHaveLength(3);
+
+    // When: getTasks is called with search='   '
+    const resultsWhitespace = getTasks({ search: '   ' });
+
+    // Then: all tasks are returned
+    expect(resultsWhitespace).toHaveLength(3);
+  });
+
+  test('combines keyword search with status filter', () => {
+    // Given: tasks with different statuses
+    addTask({ title: 'Deploy feature', status: 'IN_PROGRESS' });
+    addTask({ title: 'Deploy hotfix', status: 'DONE' });
+    addTask({ title: 'Update docs', status: 'IN_PROGRESS' });
+
+    // When: getTasks is called with search='deploy' AND status='IN_PROGRESS'
+    const results = getTasks({ search: 'deploy', status: 'IN_PROGRESS' });
+
+    // Then: only IN_PROGRESS tasks with 'deploy' in title are returned
+    expect(results).toHaveLength(1);
+    expect(results[0].title).toBe('Deploy feature');
+  });
+
+  test('search only matches title field', () => {
+    // Given: tasks with 'deploy' in different fields
+    addTask({ title: 'Update docs', description: 'deployment guide', notes: 'deploy notes' });
+    addTask({ title: 'Deploy feature', description: 'unrelated', notes: 'unrelated' });
+
+    // When: getTasks is called with search='deploy'
+    const results = getTasks({ search: 'deploy' });
+
+    // Then: only task with 'deploy' in title is returned
+    expect(results).toHaveLength(1);
+    expect(results[0].title).toBe('Deploy feature');
+  });
 });

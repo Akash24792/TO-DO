@@ -226,20 +226,20 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** getTasks() is called with search='Bug'
 **Then** task is returned (partial match, case-insensitive)
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/db/tasks.test.ts`
   - Test name: `test('keyword search matches partial strings')`
   - Create task 'Fix deployment bug', search='Bug', assert task returned
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Already implemented (LIKE with % wildcards)
+- [x] **GREEN**: Already implemented (LIKE with % wildcards)
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "test: verify partial keyword matching"
+- [x] **COMMIT**: "test: verify partial keyword matching"
 
 ---
 
@@ -249,21 +249,21 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** getTasks() is called with search='' or search='   '
 **Then** all tasks are returned (no filtering)
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/db/tasks.test.ts`
   - Test name: `test('empty or whitespace search returns all tasks')`
   - Create 3 tasks, search='', assert all 3 returned
   - Repeat with search='   ', assert all 3 returned
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Already handled (search.trim() check)
+- [x] **GREEN**: Already handled (search.trim() check)
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "test: verify empty search returns all tasks"
+- [x] **COMMIT**: "test: verify empty search returns all tasks"
 
 ---
 
@@ -273,22 +273,22 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** getTasks() is called with search='deploy' AND status='IN_PROGRESS'
 **Then** only IN_PROGRESS tasks with 'deploy' in title are returned
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/db/tasks.test.ts`
   - Test name: `test('combines keyword search with status filter')`
   - Create: 'Deploy feature' (IN_PROGRESS), 'Deploy hotfix' (DONE), 'Update docs' (IN_PROGRESS)
   - Input: `{ search: 'deploy', status: 'IN_PROGRESS' }`
   - Expected: returns only 'Deploy feature'
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Already handled (filters combine with AND)
+- [x] **GREEN**: Already handled (filters combine with AND)
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "test: verify search combines with other filters"
+- [x] **COMMIT**: "test: verify search combines with other filters"
 
 ---
 
@@ -298,7 +298,7 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** getTasks() is called with search='deploy'
 **Then** task is NOT returned (search only matches title)
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/db/tasks.test.ts`
   - Test name: `test('search only matches title field')`
   - Create task with title='Update docs', description='deployment guide', notes='deploy notes'
@@ -306,15 +306,15 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
   - Input: `{ search: 'deploy' }`
   - Expected: returns only 'Deploy feature'
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Already implemented (query only includes title in LIKE clause)
+- [x] **GREEN**: Already implemented (query only includes title in LIKE clause)
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "test: verify search only matches title"
+- [x] **COMMIT**: "test: verify search only matches title"
 
 ---
 
