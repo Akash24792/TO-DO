@@ -803,24 +803,24 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** handleUpdate() is called with notes option
 **Then** task notes are updated
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/cli/commands.test.ts`
   - Test name: `test('handleUpdate modifies task notes')`
   - Create task, call handleUpdate(taskId, { notes: 'Updated notes' })
   - Expected: task notes updated
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Update handleUpdate()
+- [x] **GREEN**: Update handleUpdate()
   - Location: `src/cli/commands.ts`
   - In handleUpdate(), add: `if (options.notes !== undefined) { updateData.notes = options.notes; }`
   - Remove "No update fields" check restriction (notes can be solo update)
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: Update error message to include notes in list of valid fields
+- [x] **REFACTOR**: Update error message to include notes in list of valid fields
 
-- [ ] **COMMIT**: "feat: add --notes option to CLI update command"
+- [x] **COMMIT**: "feat: add --notes option to CLI update command"
 
 ---
 

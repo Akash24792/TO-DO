@@ -95,8 +95,12 @@ export function handleUpdate(taskId: number, options: CLIOptions): Task {
     updateData.priority = options.priority;
   }
 
+  if (options.notes !== undefined) {
+    updateData.notes = options.notes;
+  }
+
   if (Object.keys(updateData).length === 0) {
-    throw new Error('No update fields provided. Use --status or --priority');
+    throw new Error('No update fields provided. Use --status, --priority, or --notes');
   }
 
   return updateTask(taskId, updateData);

@@ -321,13 +321,24 @@ describe('CLI Command Handlers', () => {
       expect(updated.priority).toBe('Low');
     });
 
+    test('updates task notes', () => {
+      // Given: notes update
+      const options = { notes: 'Updated notes' };
+
+      // When: handleUpdate is called with notes option
+      const updated = handleUpdate(taskId, options);
+
+      // Then: task notes are updated
+      expect(updated.notes).toBe('Updated notes');
+    });
+
     test('throws error when no update fields provided', () => {
       // Given: empty options
       const options = {};
 
       // When/Then: handleUpdate throws error
       expect(() => handleUpdate(taskId, options)).toThrow(
-        'No update fields provided. Use --status or --priority'
+        'No update fields provided. Use --status, --priority, or --notes'
       );
     });
 
