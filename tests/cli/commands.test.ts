@@ -238,6 +238,19 @@ describe('CLI Command Handlers', () => {
         'Invalid sort field. Must be one of: priority, due_date, created_at, updated_at'
       );
     });
+
+    test('filters by search keyword', () => {
+      // Given: tasks with different titles
+      addTask({ title: 'Deploy feature' });
+      addTask({ title: 'Update docs' });
+
+      // When: handleList is called with search option
+      const tasks = handleList({ search: 'deploy' });
+
+      // Then: only matching task is returned
+      expect(tasks).toHaveLength(1);
+      expect(tasks[0].title).toBe('Deploy feature');
+    });
   });
 
   describe('handleUpdate', () => {

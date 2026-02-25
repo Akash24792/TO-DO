@@ -10,6 +10,7 @@ export interface CLIOptions {
   status?: string;
   overdue?: boolean;
   'sort-by'?: string;
+  search?: string;
 }
 
 export function handleAdd(title: string, options: CLIOptions): Task {
@@ -62,6 +63,10 @@ export function handleList(options: CLIOptions): Task[] {
       throw new Error(`Invalid sort field. Must be one of: ${validSortFields.join(', ')}`);
     }
     filters.sort_by = options['sort-by'];
+  }
+
+  if (options.search) {
+    filters.search = options.search;
   }
 
   return getTasks(filters);

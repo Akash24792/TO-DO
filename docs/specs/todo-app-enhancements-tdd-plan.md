@@ -720,25 +720,25 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** handleList() is called with search option
 **Then** search filter is passed to getTasks()
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/cli/commands.test.ts`
   - Test name: `test('handleList filters by search keyword')`
   - Create tasks: 'Deploy feature', 'Update docs'
   - Call handleList({ search: 'deploy' })
   - Expected: returns only 'Deploy feature'
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Update handleList()
+- [x] **GREEN**: Update handleList()
   - Location: `src/cli/commands.ts`
   - Add `search?: string` to CLIOptions
   - In handleList(), add: `if (options.search) { filters.search = options.search; }`
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "feat: add --search option to CLI list command"
+- [x] **COMMIT**: "feat: add --search option to CLI list command"
 
 ---
 
