@@ -146,23 +146,23 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** updateTask() is called with notes
 **Then** task notes are replaced
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/db/tasks.test.ts`
   - Test name: `test('updates task notes field')`
   - Create task, update with notes='Updated notes', assert notes changed
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Update updateTask()
+- [x] **GREEN**: Update updateTask()
   - Location: `src/db/tasks.ts`
   - Add `notes?: string` to UpdateTaskData interface
   - Add notes to UPDATE logic (if notes !== undefined)
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "feat: support notes field in updateTask()"
+- [x] **COMMIT**: "feat: support notes field in updateTask()"
 
 ---
 

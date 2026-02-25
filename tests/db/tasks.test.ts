@@ -293,4 +293,15 @@ describe('Database Tasks CRUD', () => {
     // Then: task is created with notes stored
     expect(createdTask.notes).toBe('Initial notes');
   });
+
+  test('updates task notes field', () => {
+    // Given: existing task
+    const task = addTask({ title: 'Update test' });
+
+    // When: updateTask is called with notes
+    const updatedTask = updateTask(task.id, { notes: 'Updated notes' });
+
+    // Then: task notes are replaced
+    expect(updatedTask.notes).toBe('Updated notes');
+  });
 });

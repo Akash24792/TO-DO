@@ -27,6 +27,7 @@ export interface UpdateTaskData {
   priority?: 'High' | 'Medium' | 'Low';
   description?: string;
   due_date?: string;
+  notes?: string;
 }
 
 export interface GetTasksFilters {
@@ -164,6 +165,11 @@ export function updateTask(id: number, data: UpdateTaskData): Task {
   if (data.due_date !== undefined) {
     updates.push('due_date = ?');
     params.push(data.due_date);
+  }
+
+  if (data.notes !== undefined) {
+    updates.push('notes = ?');
+    params.push(data.notes);
   }
 
   // Always update updated_at
