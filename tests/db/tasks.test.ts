@@ -406,4 +406,52 @@ describe('Database Tasks CRUD', () => {
     expect(results.some(t => t.status === 'IN_PROGRESS')).toBe(true);
     expect(results.some(t => t.status === 'DONE')).toBe(false);
   });
+
+  test('shows DONE tasks when explicitly filtered by status', () => {
+    // Given: tasks with DONE status
+    addTask({ title: 'Done 1', status: 'DONE' });
+    addTask({ title: 'Done 2', status: 'DONE' });
+    addTask({ title: 'In Progress', status: 'IN_PROGRESS' });
+
+    // When: getTasks is called with status='DONE'
+    const results = getTasks({ status: 'DONE' });
+
+    // Then: DONE tasks are returned
+    expect(results).toHaveLength(2);
+    expect(results.every(t => t.status === 'DONE')).toBe(true);
+  });
+
+  test('other status filters work as before', () => {
+    // Given: tasks with various statuses
+    addTask({ title: 'Task 1', status: 'NEEDS_ATTENTION' });
+    addTask({ title: 'Task 2', status: 'IN_PROGRESS' });
+    addTask({ title: 'Task 3', status: 'DONE' });
+
+    // When: getTasks is called with status='NEEDS_ATTENTION'
+    const needsAttentionResults = getTasks({ status: 'NEEDS_ATTENTION' });
+
+    // Then: only those returned
+    expect(needsAttentionResults).toHaveLength(1);
+    expect(needsAttentionResults[0].status).toBe('NEEDS_ATTENTION');
+
+    // When: getTasks is called with status='IN_PROGRESS'
+    const inProgressResults = getTasks({ status: 'IN_PROGRESS' });
+
+    // Then: only those returned
+    expect(inProgressResults).toHaveLength(1);
+    expect(inProgressResults[0].status).toBe('IN_PROGRESS');
+  });
+
+  test('search without status filter excludes DONE tasks', () => {
+    // Given: tasks matching search, one DONE, one IN_PROGRESS
+    addTask({ title: 'Deploy feature', status: 'DONE' });
+    addTask({ title: 'Deploy hotfix', status: 'IN_PROGRESS' });
+
+    // When: getTasks is called with search='deploy' (no status filter)
+    const results = getTasks({ search: 'deploy' });
+
+    // Then: only IN_PROGRESS task is returned (DONE excluded)
+    expect(results).toHaveLength(1);
+    expect(results[0].title).toBe('Deploy hotfix');
+  });
 });

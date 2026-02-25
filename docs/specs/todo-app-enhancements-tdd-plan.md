@@ -353,22 +353,22 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** getTasks() is called with status='DONE'
 **Then** DONE tasks are returned
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/db/tasks.test.ts`
   - Test name: `test('shows DONE tasks when explicitly filtered by status')`
   - Create 2 DONE tasks, 1 IN_PROGRESS task
   - Input: `{ status: 'DONE' }`
   - Expected: returns 2 DONE tasks only
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Already handled (when filters.status is set, the existing logic takes precedence)
+- [x] **GREEN**: Already handled (when filters.status is set, the existing logic takes precedence)
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "test: verify explicit DONE filter works"
+- [x] **COMMIT**: "test: verify explicit DONE filter works"
 
 ---
 
@@ -378,22 +378,22 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** getTasks() is called with status='NEEDS_ATTENTION' or 'IN_PROGRESS'
 **Then** only tasks with specified status are returned
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/db/tasks.test.ts`
   - Test name: `test('other status filters work as before')`
   - Create tasks with all 3 statuses
   - Test with status='NEEDS_ATTENTION', assert only those returned
   - Test with status='IN_PROGRESS', assert only those returned
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Already handled by existing status filter logic
+- [x] **GREEN**: Already handled by existing status filter logic
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "test: verify non-DONE status filters unchanged"
+- [x] **COMMIT**: "test: verify non-DONE status filters unchanged"
 
 ---
 
@@ -403,22 +403,22 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** getTasks() is called with search='deploy' (no status filter)
 **Then** only 'Deploy hotfix' is returned (DONE excluded)
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/db/tasks.test.ts`
   - Test name: `test('search without status filter excludes DONE tasks')`
   - Create 2 tasks matching search, one DONE, one IN_PROGRESS
   - Input: `{ search: 'deploy' }`
   - Expected: returns only IN_PROGRESS task
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Already handled (AND status != 'DONE' applies when no status filter)
+- [x] **GREEN**: Already handled (AND status != 'DONE' applies when no status filter)
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "test: verify search respects default DONE hiding"
+- [x] **COMMIT**: "test: verify search respects default DONE hiding"
 
 ---
 
