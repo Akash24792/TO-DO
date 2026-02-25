@@ -1,7 +1,7 @@
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
 import { existsSync, mkdirSync, rmSync } from 'fs';
 import { join } from 'path';
-import { initDatabase, closeDatabase } from '../../src/db/connection';
+import { initDatabase, closeDatabase, getDatabase } from '../../src/db/connection';
 import { addTask, getTasks } from '../../src/db/tasks';
 import {
   handleAdd,
@@ -250,6 +250,19 @@ describe('CLI Command Handlers', () => {
       // Then: only matching task is returned
       expect(tasks).toHaveLength(1);
       expect(tasks[0].title).toBe('Deploy feature');
+    });
+
+    test('includes archived tasks when requested', () => {
+      // Given: archived task
+      const task = addTask({ title: 'Archived task' });
+      const db = getDatabase();
+      db.prepare(`UPDATE tasks SET archived = 1 WHERE id = ?`).run(task.id);
+
+      // When: handleList is called with include-archived option
+      const tasks = handleList({ 'include-archived': true });
+
+      // Then: archived task is returned
+      expect(tasks.some(t => t.id === task.id)).toBe(true);
     });
   });
 

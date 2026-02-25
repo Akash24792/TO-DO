@@ -11,6 +11,7 @@ export interface CLIOptions {
   overdue?: boolean;
   'sort-by'?: string;
   search?: string;
+  'include-archived'?: boolean;
 }
 
 export function handleAdd(title: string, options: CLIOptions): Task {
@@ -67,6 +68,10 @@ export function handleList(options: CLIOptions): Task[] {
 
   if (options.search) {
     filters.search = options.search;
+  }
+
+  if (options['include-archived']) {
+    filters.include_archived = true;
   }
 
   return getTasks(filters);
