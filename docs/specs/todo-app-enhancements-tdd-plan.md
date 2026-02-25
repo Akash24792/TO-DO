@@ -830,24 +830,24 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** formatTaskForDisplay() is called
 **Then** notes are included in output
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/cli/commands.test.ts`
   - Test name: `test('formatTaskForDisplay includes notes field')`
   - Create task with notes='Test notes'
   - Call formatTaskForDisplay(task)
   - Expected: output contains 'Notes: Test notes'
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Update formatTaskForDisplay()
+- [x] **GREEN**: Update formatTaskForDisplay()
   - Location: `src/cli/commands.ts`
   - Add line: `Notes: ${task.notes || '(none)'}` after Updated field
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "feat: display notes in task detail view"
+- [x] **COMMIT**: "feat: display notes in task detail view"
 
 ---
 
@@ -857,7 +857,7 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** formatTaskListForDisplay() is called
 **Then** first 50 chars of notes shown with ellipsis if longer
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/cli/commands.test.ts`
   - Test name: `test('formatTaskListForDisplay shows notes preview')`
   - Create task with notes='Short note'
@@ -865,9 +865,9 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
   - Create task with long notes (60 chars)
   - Expected: output includes '| [50 chars]...'
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Update formatTaskListForDisplay()
+- [x] **GREEN**: Update formatTaskListForDisplay()
   - Location: `src/cli/commands.ts`
   - Add notes display logic:
     ```typescript
@@ -877,11 +877,11 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
     ```
   - Append to line format
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "feat: display notes preview in task list view"
+- [x] **COMMIT**: "feat: display notes preview in task list view"
 
 ---
 

@@ -507,6 +507,17 @@ describe('CLI Command Handlers', () => {
   });
 
   describe('formatTaskForDisplay', () => {
+    test('includes notes field', () => {
+      // Given: task with notes
+      const task = addTask({ title: 'Test task', notes: 'Test notes' });
+
+      // When: formatTaskForDisplay is called
+      const output = formatTaskForDisplay(task);
+
+      // Then: output contains notes
+      expect(output).toContain('Notes: Test notes');
+    });
+
     test('formats task with all fields', () => {
       // Given: task with all fields
       const task = addTask({
@@ -552,6 +563,25 @@ describe('CLI Command Handlers', () => {
   });
 
   describe('formatTaskListForDisplay', () => {
+    test('shows notes preview', () => {
+      // Given: task with short notes
+      addTask({ title: 'Task 1', notes: 'Short note' });
+
+      // Given: task with long notes (60 chars)
+      addTask({ title: 'Task 2', notes: 'a'.repeat(60) });
+
+      const tasks = getTasks({});
+
+      // When: formatTaskListForDisplay is called
+      const formatted = formatTaskListForDisplay(tasks);
+
+      // Then: short notes included as-is
+      expect(formatted).toContain('Short note');
+
+      // Then: long notes truncated with ellipsis
+      expect(formatted).toContain('a'.repeat(50) + '...');
+    });
+
     test('formats multiple tasks', () => {
       // Given: multiple tasks
       addTask({ title: 'Task 1', priority: 'High' });

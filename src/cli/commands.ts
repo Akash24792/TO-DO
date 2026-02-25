@@ -142,7 +142,8 @@ export function formatTaskForDisplay(task: Task): string {
     `Priority: ${task.priority}`,
     `Due Date: ${task.due_date || '(none)'}`,
     `Created: ${task.created_at}`,
-    `Updated: ${task.updated_at}`
+    `Updated: ${task.updated_at}`,
+    `Notes: ${task.notes || '(none)'}`
   ].join('\n');
 }
 
@@ -153,7 +154,10 @@ export function formatTaskListForDisplay(tasks: Task[]): string {
 
   const lines = tasks.map(task => {
     const dueDate = task.due_date ? ` | Due: ${task.due_date.split('T')[0]}` : '';
-    return `[${task.id}] ${task.title} | ${task.status} | ${task.priority}${dueDate}`;
+    const notesPreview = task.notes
+      ? ` | ${task.notes.length > 50 ? task.notes.slice(0, 50) + '...' : task.notes}`
+      : '';
+    return `[${task.id}] ${task.title} | ${task.status} | ${task.priority}${dueDate}${notesPreview}`;
   });
 
   return lines.join('\n');
