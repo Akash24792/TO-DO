@@ -6,55 +6,55 @@ Enhance the to-do app with keyword search, smart DONE task filtering, automatic 
 ## Acceptance Criteria
 
 ### 1. Keyword Search
-- [ ] CLI accepts `--search <keyword>` option that filters tasks by title (case-insensitive)
-- [ ] MCP `get_tasks` accepts `search` parameter that filters tasks by title (case-insensitive)
-- [ ] Keyword search matches partial strings in title (e.g., "deploy" matches "Fix deployment bug")
-- [ ] Keyword search combines with existing filters (status, priority, overdue, etc.)
-- [ ] Empty search string or whitespace-only search returns all tasks (no filtering)
-- [ ] Search only matches against title field, not description or notes
+- [x] CLI accepts `--search <keyword>` option that filters tasks by title (case-insensitive)
+- [x] MCP `get_tasks` accepts `search` parameter that filters tasks by title (case-insensitive)
+- [x] Keyword search matches partial strings in title (e.g., "deploy" matches "Fix deployment bug")
+- [x] Keyword search combines with existing filters (status, priority, overdue, etc.)
+- [x] Empty search string or whitespace-only search returns all tasks (no filtering)
+- [x] Search only matches against title field, not description or notes
 
 ### 2. Hide DONE Tasks by Default
-- [ ] CLI `list` command without filters excludes DONE status tasks
-- [ ] MCP `get_tasks` without status filter excludes DONE status tasks
-- [ ] CLI `list --status DONE` explicitly shows DONE tasks
-- [ ] MCP `get_tasks` with `status: "DONE"` explicitly shows DONE tasks
-- [ ] Other status filters (NEEDS_ATTENTION, IN_PROGRESS) work as before
-- [ ] Combining `--search` with no explicit status filter excludes DONE tasks
+- [x] CLI `list` command without filters excludes DONE status tasks
+- [x] MCP `get_tasks` without status filter excludes DONE status tasks
+- [x] CLI `list --status DONE` explicitly shows DONE tasks
+- [x] MCP `get_tasks` with `status: "DONE"` explicitly shows DONE tasks
+- [x] Other status filters (NEEDS_ATTENTION, IN_PROGRESS) work as before
+- [x] Combining `--search` with no explicit status filter excludes DONE tasks
 
 ### 3. Auto-Archive Old DONE Tasks
-- [ ] Add `archived` boolean field to tasks table (defaults to false)
-- [ ] On every `getTasks()` call, automatically mark DONE tasks older than 15 days as archived
-- [ ] "Older than 15 days" means `updated_at` timestamp is >15 days ago
-- [ ] Archived tasks are excluded from results by default
-- [ ] CLI `list --include-archived` shows archived tasks
-- [ ] MCP `get_tasks` with `include_archived: true` shows archived tasks
-- [ ] Archived tasks remain hidden even when using `--status DONE` unless `--include-archived` is used
-- [ ] Archive operation is idempotent (already archived tasks remain archived)
+- [x] Add `archived` boolean field to tasks table (defaults to false)
+- [x] On every `getTasks()` call, automatically mark DONE tasks older than 15 days as archived
+- [x] "Older than 15 days" means `updated_at` timestamp is >15 days ago
+- [x] Archived tasks are excluded from results by default
+- [x] CLI `list --include-archived` shows archived tasks
+- [x] MCP `get_tasks` with `include_archived: true` shows archived tasks
+- [x] Archived tasks remain hidden even when using `--status DONE` unless `--include-archived` is used
+- [x] Archive operation is idempotent (already archived tasks remain archived)
 
 ### 4. Priority Escalation for Stale Tasks
-- [ ] On every `getTasks()` call, escalate tasks that meet staleness criteria
-- [ ] Escalate NEEDS_ATTENTION tasks with `created_at` >7 days ago to High priority
-- [ ] Escalate IN_PROGRESS tasks with `updated_at` >7 days ago to High priority
-- [ ] If task priority is already High, no change occurs
-- [ ] Escalation happens before filtering and sorting results
-- [ ] Escalation does not update `updated_at` timestamp (preserves staleness tracking)
+- [x] On every `getTasks()` call, escalate tasks that meet staleness criteria
+- [x] Escalate NEEDS_ATTENTION tasks with `created_at` >7 days ago to High priority
+- [x] Escalate IN_PROGRESS tasks with `updated_at` >7 days ago to High priority
+- [x] If task priority is already High, no change occurs
+- [x] Escalation happens before filtering and sorting results
+- [x] Escalation does not update `updated_at` timestamp (preserves staleness tracking)
 
 ### 5. Notes Field
-- [ ] Add `notes` text field to tasks table (nullable)
+- [x] Add `notes` text field to tasks table (nullable)
 - [ ] CLI `add` command accepts `--notes <text>` option
 - [ ] CLI `update` command accepts `--notes <text>` option (replaces existing notes)
 - [ ] MCP `add_task` accepts `notes` parameter
 - [ ] MCP `update_task` accepts `notes` parameter (replaces existing notes)
 - [ ] Notes field is displayed in detailed view (CLI `get`, MCP single task results)
 - [ ] Notes field is displayed in list view if present (shows first 50 characters with ellipsis if longer)
-- [ ] Empty string for notes clears the field
+- [x] Empty string for notes clears the field
 
 ### Error Handling
-- [ ] Invalid search keyword (null, undefined) is treated as no search filter
-- [ ] `--include-archived` without archived tasks returns empty list
-- [ ] Archive operation handles missing `updated_at` gracefully (skips archival)
-- [ ] Priority escalation handles missing timestamps gracefully (skips escalation)
-- [ ] Notes field accepts empty string, null, or text up to reasonable limit (no length validation needed initially)
+- [x] Invalid search keyword (null, undefined) is treated as no search filter
+- [x] `--include-archived` without archived tasks returns empty list
+- [x] Archive operation handles missing `updated_at` gracefully (skips archival)
+- [x] Priority escalation handles missing timestamps gracefully (skips escalation)
+- [x] Notes field accepts empty string, null, or text up to reasonable limit (no length validation needed initially)
 
 ## API Shape
 
