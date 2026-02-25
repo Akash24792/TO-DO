@@ -316,4 +316,19 @@ describe('Database Tasks CRUD', () => {
     // Then: notes field is cleared
     expect(updatedTask.notes).toBe('');
   });
+
+  test('filters tasks by search keyword in title (case-insensitive)', () => {
+    // Given: tasks with various titles
+    addTask({ title: 'Fix deployment bug' });
+    addTask({ title: 'Deploy to production' });
+    addTask({ title: 'Update README' });
+
+    // When: getTasks is called with search='deploy'
+    const results = getTasks({ search: 'deploy' });
+
+    // Then: only tasks with 'deploy' in title are returned (case-insensitive)
+    expect(results).toHaveLength(2);
+    expect(results.some(t => t.title === 'Fix deployment bug')).toBe(true);
+    expect(results.some(t => t.title === 'Deploy to production')).toBe(true);
+  });
 });

@@ -198,25 +198,25 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** getTasks() is called with search='deploy'
 **Then** only tasks with 'deploy' in title are returned (case-insensitive)
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/db/tasks.test.ts`
   - Test name: `test('filters tasks by search keyword in title (case-insensitive)')`
   - Create tasks: 'Fix deployment bug', 'Deploy to production', 'Update README'
   - Input: `{ search: 'deploy' }`
   - Expected: returns 2 tasks (both with 'deploy' in title)
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Implement keyword search
+- [x] **GREEN**: Implement keyword search
   - Location: `src/db/tasks.ts`
   - Add `search?: string` to GetTasksFilters interface
   - In getTasks(), add: `if (filters.search && filters.search.trim()) { query += ' AND LOWER(title) LIKE ?'; params.push('%' + filters.search.toLowerCase() + '%'); }`
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "feat: add keyword search for task titles"
+- [x] **COMMIT**: "feat: add keyword search for task titles"
 
 ---
 

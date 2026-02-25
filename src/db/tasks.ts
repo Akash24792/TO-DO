@@ -36,6 +36,7 @@ export interface GetTasksFilters {
   overdue?: boolean;
   updated_after?: string;
   sort_by?: 'priority' | 'due_date' | 'created_at' | 'updated_at';
+  search?: string;
 }
 
 export function addTask(data: AddTaskData): Task {
@@ -105,6 +106,11 @@ export function getTasks(filters: GetTasksFilters): Task[] {
   if (filters.updated_after) {
     query += ' AND datetime(updated_at) > datetime(?)';
     params.push(filters.updated_after);
+  }
+
+  if (filters.search && filters.search.trim()) {
+    query += ' AND LOWER(title) LIKE ?';
+    params.push('%' + filters.search.toLowerCase() + '%');
   }
 
   // Apply sorting
