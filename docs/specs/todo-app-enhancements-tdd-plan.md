@@ -172,21 +172,21 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** updateTask() is called with notes=''
 **Then** notes field is cleared (set to null or empty string)
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/db/tasks.test.ts`
   - Test name: `test('clears notes when updated with empty string')`
   - Create task with notes, update with notes='', assert notes is empty
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Ensure updateTask() handles empty string
+- [x] **GREEN**: Ensure updateTask() handles empty string
   - Already handled by existing logic (notes='' is valid)
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "test: verify notes can be cleared with empty string"
+- [x] **COMMIT**: "test: verify notes can be cleared with empty string"
 
 ---
 

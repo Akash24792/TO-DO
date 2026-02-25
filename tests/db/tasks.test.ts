@@ -304,4 +304,16 @@ describe('Database Tasks CRUD', () => {
     // Then: task notes are replaced
     expect(updatedTask.notes).toBe('Updated notes');
   });
+
+  test('clears notes when updated with empty string', () => {
+    // Given: task with notes
+    const task = addTask({ title: 'Clear test', notes: 'Initial notes' });
+    expect(task.notes).toBe('Initial notes');
+
+    // When: updateTask is called with notes=''
+    const updatedTask = updateTask(task.id, { notes: '' });
+
+    // Then: notes field is cleared
+    expect(updatedTask.notes).toBe('');
+  });
 });
