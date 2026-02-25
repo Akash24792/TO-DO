@@ -390,4 +390,20 @@ describe('Database Tasks CRUD', () => {
     expect(results).toHaveLength(1);
     expect(results[0].title).toBe('Deploy feature');
   });
+
+  test('excludes DONE tasks when no status filter provided', () => {
+    // Given: tasks with NEEDS_ATTENTION, IN_PROGRESS, DONE statuses
+    addTask({ title: 'Task 1', status: 'NEEDS_ATTENTION' });
+    addTask({ title: 'Task 2', status: 'IN_PROGRESS' });
+    addTask({ title: 'Task 3', status: 'DONE' });
+
+    // When: getTasks is called with no status filter
+    const results = getTasks({});
+
+    // Then: DONE tasks are excluded from results
+    expect(results).toHaveLength(2);
+    expect(results.some(t => t.status === 'NEEDS_ATTENTION')).toBe(true);
+    expect(results.some(t => t.status === 'IN_PROGRESS')).toBe(true);
+    expect(results.some(t => t.status === 'DONE')).toBe(false);
+  });
 });

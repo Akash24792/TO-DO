@@ -326,24 +326,24 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** getTasks() is called with no status filter
 **Then** DONE tasks are excluded from results
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/db/tasks.test.ts`
   - Test name: `test('excludes DONE tasks when no status filter provided')`
   - Create 3 tasks: NEEDS_ATTENTION, IN_PROGRESS, DONE
   - Input: `{}`
   - Expected: returns 2 tasks (NEEDS_ATTENTION, IN_PROGRESS only)
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Modify getTasks()
+- [x] **GREEN**: Modify getTasks()
   - Location: `src/db/tasks.ts`
   - After WHERE 1=1, add: `if (!filters.status) { query += " AND status != 'DONE'"; }`
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "feat: hide DONE tasks by default"
+- [x] **COMMIT**: "feat: hide DONE tasks by default"
 
 ---
 

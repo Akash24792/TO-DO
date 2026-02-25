@@ -92,6 +92,9 @@ export function getTasks(filters: GetTasksFilters): Task[] {
   if (filters.status) {
     query += ' AND status = ?';
     params.push(filters.status);
+  } else {
+    // Hide DONE tasks by default when no status filter is provided
+    query += " AND status != 'DONE'";
   }
 
   if (filters.priority) {
