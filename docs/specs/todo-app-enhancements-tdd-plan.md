@@ -93,23 +93,23 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** TypeScript compiles
 **Then** Task includes archived (boolean) and notes (string | null)
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/db/tasks.test.ts`
   - Test name: `test('creates task with archived=false and notes=null by default')`
   - Create task with title only, assert archived is false and notes is null
 
-- [ ] **RUN**: Confirm test FAILS (TypeScript error or assertion fails)
+- [x] **RUN**: Confirm test FAILS (TypeScript error or assertion fails)
 
-- [ ] **GREEN**: Update Task interface
+- [x] **GREEN**: Update Task interface
   - Location: `src/db/tasks.ts`
   - Add `archived: boolean` and `notes: string | null` to Task interface
   - Update getTaskById/getTasks to return archived (convert INTEGER to boolean: `archived: !!row.archived`)
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: Ensure consistent boolean conversion for archived field in all query results
+- [x] **REFACTOR**: Ensure consistent boolean conversion for archived field in all query results
 
-- [ ] **COMMIT**: "feat: extend Task interface with archived and notes fields"
+- [x] **COMMIT**: "feat: extend Task interface with archived and notes fields"
 
 ---
 

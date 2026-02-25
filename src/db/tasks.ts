@@ -9,6 +9,8 @@ export interface Task {
   due_date: string | null;
   created_at: string;
   updated_at: string;
+  archived: boolean;
+  notes: string | null;
 }
 
 export interface AddTaskData {
@@ -64,9 +66,16 @@ export function getTaskById(id: number): Task | null {
   const db = getDatabase();
 
   const stmt = db.prepare('SELECT * FROM tasks WHERE id = ?');
-  const task = stmt.get(id) as Task | undefined;
+  const row = stmt.get(id) as any;
 
-  return task || null;
+  if (!row) {
+    return null;
+  }
+
+  return {
+    ...row,
+    archived: !!row.archived
+  };
 }
 
 export function getTasks(filters: GetTasksFilters): Task[] {
@@ -115,9 +124,12 @@ export function getTasks(filters: GetTasksFilters): Task[] {
   }
 
   const stmt = db.prepare(query);
-  const tasks = stmt.all(...params) as Task[];
+  const rows = stmt.all(...params) as any[];
 
-  return tasks;
+  return rows.map(row => ({
+    ...row,
+    archived: !!row.archived
+  }));
 }
 
 export function updateTask(id: number, data: UpdateTaskData): Task {

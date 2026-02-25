@@ -270,4 +270,16 @@ describe('Database Tasks CRUD', () => {
     // Then: error is thrown
     expect(() => deleteTask(999)).toThrow('Task ID 999 not found');
   });
+
+  test('creates task with archived=false and notes=null by default', () => {
+    // Given: task data with title only
+    const taskData = { title: 'Test task' };
+
+    // When: addTask is called
+    const createdTask = addTask(taskData);
+
+    // Then: task has archived=false and notes=null
+    expect(createdTask.archived).toBe(false);
+    expect(createdTask.notes).toBeNull();
+  });
 });
