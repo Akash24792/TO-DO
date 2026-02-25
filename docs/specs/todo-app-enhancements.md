@@ -5,7 +5,7 @@ Enhance the to-do app with keyword search, smart DONE task filtering, automatic 
 
 ## Acceptance Criteria
 
-### 1. Keyword Search
+### 1. Keyword Search ✅ COMPLETE
 - [x] CLI accepts `--search <keyword>` option that filters tasks by title (case-insensitive)
 - [x] MCP `get_tasks` accepts `search` parameter that filters tasks by title (case-insensitive)
 - [x] Keyword search matches partial strings in title (e.g., "deploy" matches "Fix deployment bug")
@@ -13,7 +13,7 @@ Enhance the to-do app with keyword search, smart DONE task filtering, automatic 
 - [x] Empty search string or whitespace-only search returns all tasks (no filtering)
 - [x] Search only matches against title field, not description or notes
 
-### 2. Hide DONE Tasks by Default
+### 2. Hide DONE Tasks by Default ✅ COMPLETE
 - [x] CLI `list` command without filters excludes DONE status tasks
 - [x] MCP `get_tasks` without status filter excludes DONE status tasks
 - [x] CLI `list --status DONE` explicitly shows DONE tasks
@@ -21,7 +21,7 @@ Enhance the to-do app with keyword search, smart DONE task filtering, automatic 
 - [x] Other status filters (NEEDS_ATTENTION, IN_PROGRESS) work as before
 - [x] Combining `--search` with no explicit status filter excludes DONE tasks
 
-### 3. Auto-Archive Old DONE Tasks
+### 3. Auto-Archive Old DONE Tasks ✅ COMPLETE
 - [x] Add `archived` boolean field to tasks table (defaults to false)
 - [x] On every `getTasks()` call, automatically mark DONE tasks older than 15 days as archived
 - [x] "Older than 15 days" means `updated_at` timestamp is >15 days ago
@@ -31,7 +31,7 @@ Enhance the to-do app with keyword search, smart DONE task filtering, automatic 
 - [x] Archived tasks remain hidden even when using `--status DONE` unless `--include-archived` is used
 - [x] Archive operation is idempotent (already archived tasks remain archived)
 
-### 4. Priority Escalation for Stale Tasks
+### 4. Priority Escalation for Stale Tasks ✅ COMPLETE
 - [x] On every `getTasks()` call, escalate tasks that meet staleness criteria
 - [x] Escalate NEEDS_ATTENTION tasks with `created_at` >7 days ago to High priority
 - [x] Escalate IN_PROGRESS tasks with `updated_at` >7 days ago to High priority
@@ -39,14 +39,14 @@ Enhance the to-do app with keyword search, smart DONE task filtering, automatic 
 - [x] Escalation happens before filtering and sorting results
 - [x] Escalation does not update `updated_at` timestamp (preserves staleness tracking)
 
-### 5. Notes Field
+### 5. Notes Field ✅ COMPLETE
 - [x] Add `notes` text field to tasks table (nullable)
-- [ ] CLI `add` command accepts `--notes <text>` option
-- [ ] CLI `update` command accepts `--notes <text>` option (replaces existing notes)
-- [ ] MCP `add_task` accepts `notes` parameter
-- [ ] MCP `update_task` accepts `notes` parameter (replaces existing notes)
-- [ ] Notes field is displayed in detailed view (CLI `get`, MCP single task results)
-- [ ] Notes field is displayed in list view if present (shows first 50 characters with ellipsis if longer)
+- [x] CLI `add` command accepts `--notes <text>` option
+- [x] CLI `update` command accepts `--notes <text>` option (replaces existing notes)
+- [x] MCP `add_task` accepts `notes` parameter
+- [x] MCP `update_task` accepts `notes` parameter (replaces existing notes)
+- [x] Notes field is displayed in detailed view (CLI `get`, MCP single task results)
+- [x] Notes field is displayed in list view if present (shows first 50 characters with ellipsis if longer)
 - [x] Empty string for notes clears the field
 
 ### Error Handling

@@ -1155,11 +1155,11 @@ All 3 CLI argument parsing behaviors completed in one step:
 | Hide DONE by default | 4 | [x] COMPLETE |
 | Auto-archive | 5 | [x] COMPLETE |
 | Priority escalation | 5 | [x] COMPLETE |
-| CLI integration | 6 | [ ] IN PROGRESS |
-| MCP integration | 4 | [ ] IN PROGRESS |
-| CLI argument parsing | 3 | [ ] PENDING |
+| CLI integration | 6 | [x] COMPLETE |
+| MCP integration | 4 | [x] COMPLETE |
+| CLI argument parsing | 3 | [x] COMPLETE |
 | Edge cases | 5 | [x] COMPLETE (covered in db tests) |
-| **Total** | **43** | **30/43 COMPLETE (70%)** |
+| **Total** | **43** | **43/43 COMPLETE (100%)** |
 
 ---
 
