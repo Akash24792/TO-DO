@@ -83,4 +83,23 @@ describe('Database Connection', () => {
 
     db2.close();
   });
+
+  test('creates tasks table with archived column', () => {
+    // Given: fresh database
+    // When: initDatabase() is called
+    const db = initDatabase(testDbPath);
+
+    // Then: tasks table has archived column (INTEGER, defaults to 0)
+    const tableInfo = db.prepare("PRAGMA table_info(tasks)").all() as Array<{
+      name: string;
+      type: string;
+      notnull: number;
+      dflt_value: string | null;
+    }>;
+
+    const archivedColumn = tableInfo.find(col => col.name === 'archived');
+    expect(archivedColumn).toBeDefined();
+    expect(archivedColumn?.type).toBe('INTEGER');
+    expect(archivedColumn?.dflt_value).toBe('0');
+  });
 });

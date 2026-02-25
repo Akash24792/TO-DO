@@ -7,66 +7,66 @@ A containerized CLI-based task management system with MCP server integration. Us
 
 ### CLI Commands
 
-- [ ] `todo add "<title>" [--description "<text>"] [--priority High|Medium|Low] [--due "<date>"]` creates a new task
-- [ ] New tasks default to NEEDS_ATTENTION status if not specified
-- [ ] `todo list` shows all tasks with ID, title, status, priority, and due date
-- [ ] `todo list --status <STATUS>` filters by status (NEEDS_ATTENTION, IN_PROGRESS, DONE)
-- [ ] `todo list --priority <PRIORITY>` filters by priority (High, Medium, Low)
-- [ ] `todo list --overdue` shows only tasks with due dates in the past
-- [ ] `todo list --sort-by <priority|due_date|created_at|updated_at>` sorts results
-- [ ] Filters and sort can be combined (e.g., `todo list --status IN_PROGRESS --sort-by due_date`)
-- [ ] `todo update <task_id> --status <STATUS>` updates task status
-- [ ] `todo update <task_id> --priority <PRIORITY>` updates task priority
-- [ ] Status and priority can be updated in same command (e.g., `todo update 5 --status DONE --priority Low`)
-- [ ] `todo delete <task_id>` prompts "Are you sure you want to delete task <task_id>? (y/n)"
-- [ ] Delete only proceeds when user confirms with 'y' or 'yes' (case-insensitive)
-- [ ] `todo get <task_id>` shows full details of a single task (all fields including description)
+- [x] `todo add "<title>" [--description "<text>"] [--priority High|Medium|Low] [--due "<date>"]` creates a new task
+- [x] New tasks default to NEEDS_ATTENTION status if not specified
+- [x] `todo list` shows all tasks with ID, title, status, priority, and due date
+- [x] `todo list --status <STATUS>` filters by status (NEEDS_ATTENTION, IN_PROGRESS, DONE)
+- [x] `todo list --priority <PRIORITY>` filters by priority (High, Medium, Low)
+- [x] `todo list --overdue` shows only tasks with due dates in the past
+- [x] `todo list --sort-by <priority|due_date|created_at|updated_at>` sorts results
+- [x] Filters and sort can be combined (e.g., `todo list --status IN_PROGRESS --sort-by due_date`)
+- [x] `todo update <task_id> --status <STATUS>` updates task status
+- [x] `todo update <task_id> --priority <PRIORITY>` updates task priority
+- [x] Status and priority can be updated in same command (e.g., `todo update 5 --status DONE --priority Low`)
+- [x] `todo delete <task_id>` prompts "Are you sure you want to delete task <task_id>? (y/n)"
+- [x] Delete only proceeds when user confirms with 'y' or 'yes' (case-insensitive)
+- [x] `todo get <task_id>` shows full details of a single task (all fields including description)
 
 ### Due Date Parsing
 
-- [ ] Supports ISO date format: "2026-03-01"
-- [ ] Supports ISO datetime format: "2026-03-01T14:30:00"
-- [ ] Supports relative dates: "tomorrow", "today"
-- [ ] Supports relative weeks: "next week", "next monday"
-- [ ] Shows clear error message when date format is unrecognizable
-- [ ] All due dates are stored as ISO datetime strings in the database
+- [x] Supports ISO date format: "2026-03-01"
+- [x] Supports ISO datetime format: "2026-03-01T14:30:00"
+- [x] Supports relative dates: "tomorrow", "today"
+- [x] Supports relative weeks: "next week", "next monday"
+- [x] Shows clear error message when date format is unrecognizable
+- [x] All due dates are stored as ISO datetime strings in the database
 
 ### Error Handling
 
-- [ ] Shows "Task ID X not found" when referencing non-existent task
-- [ ] Shows "No tasks found" when list query returns empty results
-- [ ] Shows "Invalid status. Must be one of: NEEDS_ATTENTION, IN_PROGRESS, DONE" for bad status values
-- [ ] Shows "Invalid priority. Must be one of: High, Medium, Low" for bad priority values
-- [ ] Shows "Title is required" when adding task without title
-- [ ] CLI exits with non-zero code on any error
+- [x] Shows "Task ID X not found" when referencing non-existent task
+- [x] Shows "No tasks found" when list query returns empty results
+- [x] Shows "Invalid status. Must be one of: NEEDS_ATTENTION, IN_PROGRESS, DONE" for bad status values
+- [x] Shows "Invalid priority. Must be one of: High, Medium, Low" for bad priority values
+- [x] Shows "Title is required" when adding task without title
+- [x] CLI exits with non-zero code on any error
 
 ### MCP Server Tools
 
-- [ ] Tool `get_tasks` retrieves tasks with optional filters
-- [ ] Tool `add_task` creates new task with title (description, priority, due_date optional)
-- [ ] Tool `update_task_status` changes task status only
-- [ ] Tool `update_task` updates any mutable field (status, priority, description, due_date)
-- [ ] All MCP tools return JSON responses
-- [ ] MCP tools validate input and return error objects for invalid data
+- [x] Tool `get_tasks` retrieves tasks with optional filters
+- [x] Tool `add_task` creates new task with title (description, priority, due_date optional)
+- [x] Tool `update_task_status` changes task status only
+- [x] Tool `update_task` updates any mutable field (status, priority, description, due_date)
+- [x] All MCP tools return JSON responses
+- [x] MCP tools validate input and return error objects for invalid data
 
 ### Docker & Persistence
 
-- [ ] Dockerfile builds TypeScript Node.js application with MCP SDK
-- [ ] Base image is `node:20`
-- [ ] SQLite database stored at `/app/data/todo.db` inside container
-- [ ] docker-compose.yml mounts `./data` from host to `/app/data` in container
-- [ ] Database persists across container restarts
-- [ ] First run auto-creates database file if it doesn't exist
-- [ ] docker-compose exposes MCP server on stdio (for Claude Code integration)
+- [x] Dockerfile builds TypeScript Node.js application with MCP SDK
+- [x] Base image is `node:20`
+- [x] SQLite database stored at `/app/data/todo.db` inside container
+- [x] docker-compose.yml mounts `./data` from host to `/app/data` in container
+- [x] Database persists across container restarts
+- [x] First run auto-creates database file if it doesn't exist
+- [x] docker-compose exposes MCP server on stdio (for Claude Code integration)
 
 ### Database
 
-- [ ] SQLite table `tasks` created on first run
-- [ ] Table includes all fields: id, title, description, status, priority, due_date, created_at, updated_at
-- [ ] Auto-incremented integer primary key for id
-- [ ] created_at and updated_at set automatically
-- [ ] updated_at refreshes on any update operation
-- [ ] No indexes needed for this v1 (simple queries)
+- [x] SQLite table `tasks` created on first run
+- [x] Table includes all fields: id, title, description, status, priority, due_date, created_at, updated_at
+- [x] Auto-incremented integer primary key for id
+- [x] created_at and updated_at set automatically
+- [x] updated_at refreshes on any update operation
+- [x] No indexes needed for this v1 (simple queries)
 
 ## MCP Tool Schemas
 
