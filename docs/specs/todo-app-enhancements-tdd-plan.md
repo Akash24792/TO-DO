@@ -570,16 +570,16 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** getTasks() is called
 **Then** task priority is escalated to High before returning results
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/db/tasks.test.ts`
   - Test name: `test('escalates stale NEEDS_ATTENTION tasks to High priority')`
   - Create NEEDS_ATTENTION task with priority='Medium'
   - Manually set created_at to 8 days ago
   - Call getTasks(), assert task priority='High'
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Implement escalation logic
+- [x] **GREEN**: Implement escalation logic
   - Location: `src/db/tasks.ts`
   - At start of getTasks(), after auto-archive:
     ```typescript
@@ -593,11 +593,11 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
     `).run();
     ```
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "feat: escalate stale NEEDS_ATTENTION tasks"
+- [x] **COMMIT**: "feat: escalate stale NEEDS_ATTENTION tasks"
 
 ---
 

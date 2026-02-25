@@ -527,4 +527,18 @@ describe('Database Tasks CRUD', () => {
     // Then: archived task is NOT returned
     expect(results.some(t => t.id === task.id)).toBe(false);
   });
+
+  test('escalates stale NEEDS_ATTENTION tasks to High priority', () => {
+    // Given: NEEDS_ATTENTION task created 8 days ago with Medium priority
+    const task = addTask({ title: 'Stale task', status: 'NEEDS_ATTENTION', priority: 'Medium' });
+    const db = getDatabase();
+    db.prepare(`UPDATE tasks SET created_at = datetime('now', '-8 days') WHERE id = ?`).run(task.id);
+
+    // When: getTasks is called
+    const results = getTasks({ status: 'NEEDS_ATTENTION' });
+
+    // Then: task priority is escalated to High
+    const escalatedTask = results.find(t => t.id === task.id);
+    expect(escalatedTask?.priority).toBe('High');
+  });
 });

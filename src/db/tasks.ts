@@ -95,6 +95,15 @@ export function getTasks(filters: GetTasksFilters): Task[] {
       AND datetime(updated_at) < datetime('now', '-15 days')
   `).run();
 
+  // Escalate stale NEEDS_ATTENTION tasks (created >7 days ago)
+  db.prepare(`
+    UPDATE tasks
+    SET priority = 'High'
+    WHERE status = 'NEEDS_ATTENTION'
+      AND priority != 'High'
+      AND datetime(created_at) < datetime('now', '-7 days')
+  `).run();
+
   let query = 'SELECT * FROM tasks WHERE 1=1';
   const params: any[] = [];
 
