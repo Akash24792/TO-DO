@@ -12,6 +12,7 @@ export interface CLIOptions {
   'sort-by'?: string;
   search?: string;
   'include-archived'?: boolean;
+  notes?: string;
 }
 
 export function handleAdd(title: string, options: CLIOptions): Task {
@@ -36,6 +37,10 @@ export function handleAdd(title: string, options: CLIOptions): Task {
     } catch (error) {
       throw new Error(`Invalid due date: ${(error as Error).message}`);
     }
+  }
+
+  if (options.notes) {
+    taskData.notes = options.notes;
   }
 
   return addTask(taskData);

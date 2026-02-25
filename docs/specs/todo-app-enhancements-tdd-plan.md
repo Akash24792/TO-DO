@@ -776,24 +776,24 @@ If stuck after 3 attempts, mark ⚠️ and move to the next independent step.
 **When** handleAdd() is called with notes option
 **Then** task is created with notes
 
-- [ ] **RED**: Write failing test
+- [x] **RED**: Write failing test
   - Location: `tests/cli/commands.test.ts`
   - Test name: `test('handleAdd creates task with notes')`
   - Call handleAdd('Test task', { notes: 'Initial notes' })
   - Expected: returned task has notes='Initial notes'
 
-- [ ] **RUN**: Confirm test FAILS
+- [x] **RUN**: Confirm test FAILS
 
-- [ ] **GREEN**: Update handleAdd()
+- [x] **GREEN**: Update handleAdd()
   - Location: `src/cli/commands.ts`
   - Add `notes?: string` to CLIOptions
   - In handleAdd(), add: `if (options.notes) { taskData.notes = options.notes; }`
 
-- [ ] **RUN**: Confirm test PASSES
+- [x] **RUN**: Confirm test PASSES
 
-- [ ] **REFACTOR**: None needed
+- [x] **REFACTOR**: None needed
 
-- [ ] **COMMIT**: "feat: add --notes option to CLI add command"
+- [x] **COMMIT**: "feat: add --notes option to CLI add command"
 
 ---
 

@@ -121,6 +121,18 @@ describe('CLI Command Handlers', () => {
       // When/Then: handleAdd throws error
       expect(() => handleAdd(title, options)).toThrow('Invalid due date');
     });
+
+    test('creates task with notes', () => {
+      // Given: notes provided
+      const title = 'Test task';
+      const options = { notes: 'Initial notes' };
+
+      // When: handleAdd is called with notes option
+      const task = handleAdd(title, options);
+
+      // Then: task is created with notes
+      expect(task.notes).toBe('Initial notes');
+    });
   });
 
   describe('handleList', () => {
